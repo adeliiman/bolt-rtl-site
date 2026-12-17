@@ -330,7 +330,7 @@ export const AdminPage: React.FC = () => {
       </aside>
 
       {/* Main Content */}
-      <main className="min-h-screen p-5 sm:p-7 lg:mr-64">
+      <main className="min-h-screen min-w-0 overflow-x-clip p-4 sm:p-7 lg:mr-64">
         {/* Top Admin Header */}
         <div className="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-[#2a2a38] pb-5">
           <div className="flex items-center gap-3">
@@ -438,8 +438,8 @@ export const AdminPage: React.FC = () => {
 
             {/* Charts Row */}
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-              <div className="rounded-2xl border border-[#2a2a38] bg-[#16161f] p-6 lg:col-span-8">
-                <div className="mb-6 flex items-center justify-between">
+              <div className="min-w-0 rounded-2xl border border-[#2a2a38] bg-[#16161f] p-4 sm:p-6 lg:col-span-8">
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                   <h2 className="text-sm font-bold text-white">نمای کلی درآمد سالانه</h2>
                   <div className="flex rounded-xl bg-[#111118] p-1 text-xs">
                     <button
@@ -463,7 +463,7 @@ export const AdminPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex h-44 items-end gap-2 pt-6">
+                <div className="flex h-44 items-end gap-1 pt-6 sm:gap-2">
                   {MONTHLY_REVENUE.map((item, idx) => {
                     const heightPct = chartRange === 'monthly' ? item.val : Math.min(100, item.val + ((idx % 3) * 8 - 5));
                     return (
@@ -481,7 +481,7 @@ export const AdminPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#2a2a38] bg-[#16161f] p-6 lg:col-span-4">
+              <div className="min-w-0 rounded-2xl border border-[#2a2a38] bg-[#16161f] p-4 sm:p-6 lg:col-span-4">
                 <h2 className="mb-5 text-sm font-bold text-white">سهم فروش دسته‌بندی‌ها</h2>
                 <div className="mb-6 flex justify-center">
                   <div
@@ -808,8 +808,8 @@ export const AdminPage: React.FC = () => {
                   { source: 'ارجاع سایت‌های تخصصی', pct: 8, color: '#f59e0b' },
                   { source: 'خبرنامه ایمیلی', pct: 4, color: '#f43f5e' },
                 ].map((row) => (
-                  <div key={row.source} className="flex items-center gap-4 text-xs">
-                    <span className="w-40 shrink-0 text-[#9898b4]">{row.source}</span>
+                  <div key={row.source} className="flex items-center gap-2.5 text-xs sm:gap-4">
+                    <span className="w-28 shrink-0 truncate text-[#9898b4] sm:w-40">{row.source}</span>
                     <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#2a2a38]">
                       <div className="h-full rounded-full" style={{ width: `${row.pct}%`, backgroundColor: row.color }} />
                     </div>
@@ -993,7 +993,7 @@ export const AdminPage: React.FC = () => {
       {/* Add/Edit Product Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-xl overflow-hidden rounded-3xl border border-[#2a2a38] bg-[#16161f] shadow-2xl">
+          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[#2a2a38] bg-[#16161f] shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#2a2a38] px-6 py-4">
               <h3 className="text-base font-bold text-white">
                 {editingId !== null ? 'ویرایش محصول' : 'افزودن محصول جدید'}

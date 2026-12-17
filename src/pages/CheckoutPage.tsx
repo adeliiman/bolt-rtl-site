@@ -82,12 +82,12 @@ export const CheckoutPage: React.FC = () => {
           <h1 className="mb-6 text-2xl font-black text-white sm:text-3xl">تسویه حساب</h1>
 
           {/* 4-Step Wizard Indicator */}
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
             {steps.map((s, idx) => (
               <React.Fragment key={s.key}>
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2">
                   <div
-                    className={`flex h-9 w-9 items-center justify-center rounded-full border-2 text-xs font-bold transition-colors ${
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold transition-colors sm:h-9 sm:w-9 ${
                       s.done
                         ? 'border-emerald-500 bg-emerald-500 text-white'
                         : s.active
@@ -112,7 +112,7 @@ export const CheckoutPage: React.FC = () => {
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className={step === 'success' ? 'lg:col-span-12' : 'lg:col-span-7'}>
+          <div className={`min-w-0 ${step === 'success' ? 'lg:col-span-12' : 'lg:col-span-7'}`}>
             {step === 'shipping' && (
               <form
                 onSubmit={(e) => {
@@ -226,7 +226,7 @@ export const CheckoutPage: React.FC = () => {
                           onChange={() => setShippingMethod(opt.id)}
                           className="accent-[#7c3aed]"
                         />
-                        <div className="flex-1">
+                        <div className="min-w-0 flex-1">
                           <div className="text-sm font-bold text-white">{opt.title}</div>
                           <div className="text-xs text-[#6c6c84]">{opt.desc}</div>
                         </div>
@@ -381,8 +381,8 @@ export const CheckoutPage: React.FC = () => {
 
           {/* Right Summary Sidebar */}
           {step !== 'success' && (
-            <div className="lg:col-span-5">
-              <div className="sticky top-24 rounded-3xl border border-[#2a2a38] bg-[#16161f] p-6">
+            <div className="min-w-0 lg:col-span-5">
+              <div className="sticky top-24 rounded-3xl border border-[#2a2a38] bg-[#16161f] p-5 sm:p-6">
                 <h2 className="mb-5 text-base font-bold text-white">خلاصه اقلام سفارش</h2>
                 {cart.length === 0 ? (
                   <p className="mb-4 text-xs text-[#6c6c84]">

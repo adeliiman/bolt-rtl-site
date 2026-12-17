@@ -106,7 +106,7 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="min-w-0 lg:col-span-2">
             <h4 className="mb-4 text-xs font-bold tracking-wider text-[#f1f1f8]">تماس با ما</h4>
             <ul className="space-y-3 text-sm text-[#6c6c84]">
               <li className="flex items-center gap-2">
@@ -115,7 +115,7 @@ export const Footer: React.FC = () => {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0 text-[#9d5cf6]" />
-                <span className="font-mono-code text-xs">hello@crescendo.store</span>
+                <span className="font-mono-code break-all text-xs">hello@crescendo.store</span>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 shrink-0 text-[#9d5cf6]" />

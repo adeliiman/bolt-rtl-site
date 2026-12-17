@@ -101,7 +101,7 @@ export const ProductsPage: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Sidebar Filters */}
-          <aside className="lg:col-span-3">
+          <aside className="min-w-0 lg:col-span-3">
             <div className="sticky top-24 rounded-2xl border border-[#2a2a38] bg-[#16161f] p-5">
               <div className="mb-5 flex items-center justify-between">
                 <h2 className="text-base font-bold text-white">فیلترها</h2>
@@ -230,18 +230,18 @@ export const ProductsPage: React.FC = () => {
           </aside>
 
           {/* Main Grid */}
-          <div className="lg:col-span-9">
+          <div className="min-w-0 lg:col-span-9">
             {/* Toolbar */}
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <div className="text-sm text-[#9898b4]">
                 نمایش <strong className="text-white tabular-nums">{formatNumberFa(filteredProducts.length)}</strong> محصول
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="rounded-xl border border-[#2a2a38] bg-[#16161f] px-3.5 py-2 text-xs font-medium text-[#f1f1f8] focus:border-[#7c3aed] focus:outline-none"
+                  className="max-w-full rounded-xl border border-[#2a2a38] bg-[#16161f] px-3 py-2 text-xs font-medium text-[#f1f1f8] focus:border-[#7c3aed] focus:outline-none sm:px-3.5"
                 >
                   <option value="default">مرتب‌سازی: پیش‌فرض</option>
                   <option value="price-asc">ارزان‌ترین به گران‌ترین</option>

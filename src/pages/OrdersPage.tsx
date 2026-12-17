@@ -164,7 +164,7 @@ export const OrdersPage: React.FC = () => {
       {/* Order Detail Modal */}
       {selectedOrder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-2xl overflow-hidden rounded-3xl border border-[#2a2a38] bg-[#16161f] shadow-2xl">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#2a2a38] bg-[#16161f] shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#2a2a38] px-6 py-4">
               <h3 className="text-base font-bold text-white">
                 جزئیات سفارش <span className="font-mono-code text-[#9d5cf6]">#{selectedOrder.id}</span>

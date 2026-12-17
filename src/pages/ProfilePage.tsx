@@ -89,13 +89,13 @@ export const ProfilePage: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Sidebar */}
-          <aside className="space-y-4 lg:col-span-3">
+          <aside className="min-w-0 space-y-4 lg:col-span-3">
             <div className="rounded-3xl border border-[#2a2a38] bg-[#16161f] p-6 text-center">
               <div className="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#7c3aed] bg-gradient-to-br from-[#7c3aed]/30 to-[#06b6d4]/20 text-3xl font-black text-white shadow-[0_0_28px_rgba(124,58,237,0.3)]">
                 {currentUser.name[0]}
               </div>
               <h2 className="mb-1 text-base font-bold text-white">{currentUser.name}</h2>
-              <div className="font-mono-code mb-3 text-xs text-[#6c6c84]">{currentUser.email}</div>
+              <div className="font-mono-code mb-3 truncate text-xs text-[#6c6c84]">{currentUser.email}</div>
               <span className="text-xs font-bold text-[#9d5cf6]">
                 {currentUser.role === 'admin' ? 'مدیر فروشگاه' : 'عضو ویژه کرشندو'}
               </span>
@@ -157,20 +157,20 @@ export const ProfilePage: React.FC = () => {
           </aside>
 
           {/* Main Area */}
-          <div className="lg:col-span-9">
+          <div className="min-w-0 lg:col-span-9">
             {/* Stats */}
-            <div className="mb-6 grid grid-cols-3 gap-4">
-              <div className="rounded-2xl border border-[#2a2a38] bg-[#16161f] p-5 text-center">
-                <div className="text-2xl font-black text-white tabular-nums">{formatNumberFa(orders.length)}</div>
-                <div className="text-xs text-[#6c6c84]">سفارش ثبت‌شده</div>
+            <div className="mb-6 grid grid-cols-3 gap-2.5 sm:gap-4">
+              <div className="rounded-2xl border border-[#2a2a38] bg-[#16161f] p-3 text-center sm:p-5">
+                <div className="text-xl font-black text-white tabular-nums sm:text-2xl">{formatNumberFa(orders.length)}</div>
+                <div className="text-[11px] text-[#6c6c84] sm:text-xs">سفارش ثبت‌شده</div>
               </div>
-              <div className="rounded-2xl border border-[#2a2a38] bg-[#16161f] p-5 text-center">
-                <div className="text-2xl font-black text-white tabular-nums">{formatNumberFa(wishlist.length)}</div>
-                <div className="text-xs text-[#6c6c84]">علاقه‌مندی‌ها</div>
+              <div className="rounded-2xl border border-[#2a2a38] bg-[#16161f] p-3 text-center sm:p-5">
+                <div className="text-xl font-black text-white tabular-nums sm:text-2xl">{formatNumberFa(wishlist.length)}</div>
+                <div className="text-[11px] text-[#6c6c84] sm:text-xs">علاقه‌مندی‌ها</div>
               </div>
-              <div className="rounded-2xl border border-[#2a2a38] bg-[#16161f] p-5 text-center">
-                <div className="text-2xl font-black text-white tabular-nums">{formatNumberFa(320)}</div>
-                <div className="text-xs text-[#6c6c84]">امتیاز باشگاه مشتریان</div>
+              <div className="rounded-2xl border border-[#2a2a38] bg-[#16161f] p-3 text-center sm:p-5">
+                <div className="text-xl font-black text-white tabular-nums sm:text-2xl">{formatNumberFa(320)}</div>
+                <div className="text-[11px] text-[#6c6c84] sm:text-xs">امتیاز باشگاه</div>
               </div>
             </div>
 
@@ -375,8 +375,8 @@ export const ProfilePage: React.FC = () => {
                   </button>
                 </form>
 
-                <div className="flex items-center justify-between rounded-2xl border border-[#2a2a38] bg-[#111118] p-4">
-                  <div>
+                <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#2a2a38] bg-[#111118] p-4">
+                  <div className="min-w-0">
                     <div className="text-sm font-bold text-white">احراز هویت دو مرحله‌ای</div>
                     <div className="text-xs text-[#6c6c84]">افزودن لایه امنیتی اضافه هنگام ورود</div>
                   </div>
@@ -385,7 +385,7 @@ export const ProfilePage: React.FC = () => {
                     role="switch"
                     aria-checked={twoFactor}
                     onClick={() => setTwoFactor((v) => !v)}
-                    className={`relative h-6 w-11 rounded-full transition-colors ${
+                    className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
                       twoFactor ? 'bg-[#7c3aed]' : 'bg-[#2a2a38]'
                     }`}
                   >

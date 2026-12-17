@@ -80,23 +80,23 @@ export const ProductDetailPage: React.FC = () => {
     <div className="pt-20">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
-        <div className="mb-8 flex items-center gap-2 text-xs text-[#6c6c84]">
+        <div className="mb-8 flex flex-wrap items-center gap-2 text-xs text-[#6c6c84]">
           <button type="button" onClick={() => navigate({ page: 'home' })} className="hover:text-[#9d5cf6]">
             خانه
           </button>
-          <ChevronLeft className="h-3.5 w-3.5" />
+          <ChevronLeft className="h-3.5 w-3.5 shrink-0" />
           <button type="button" onClick={() => navigate({ page: 'products' })} className="hover:text-[#9d5cf6]">
             محصولات
           </button>
-          <ChevronLeft className="h-3.5 w-3.5" />
-          <span className="font-medium text-[#f1f1f8]">{product.name}</span>
+          <ChevronLeft className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate font-medium text-[#f1f1f8]">{product.name}</span>
         </div>
 
         {/* Main 2-column PDP split */}
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Gallery */}
-          <div className="lg:col-span-6">
-            <div className="relative mb-3.5 flex h-[360px] items-center justify-center overflow-hidden rounded-3xl border border-[#2a2a38] bg-[#14141e] sm:h-[420px]">
+          <div className="min-w-0 lg:col-span-6">
+            <div className="relative mb-3.5 flex h-[280px] items-center justify-center overflow-hidden rounded-3xl border border-[#2a2a38] bg-[#14141e] sm:h-[420px]">
               {product.badge && (
                 <span className="absolute top-4 right-4 z-10 rounded-md bg-[#0a0a0f]/85 px-3 py-1 text-xs font-semibold text-white">
                   {BADGE_LABELS[product.badge]}
@@ -114,13 +114,13 @@ export const ProductDetailPage: React.FC = () => {
               )}
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="grid grid-cols-4 gap-2 sm:flex sm:items-center sm:gap-3">
               {gallery.map((img, i) => (
                 <button
                   key={`${img}-${i}`}
                   type="button"
                   onClick={() => setActiveThumb(i)}
-                  className={`h-18 w-18 overflow-hidden rounded-xl border-2 bg-[#16161f] transition-all ${
+                  className={`aspect-square w-full overflow-hidden rounded-xl border-2 bg-[#16161f] transition-all sm:h-18 sm:w-18 ${
                     activeThumb === i ? 'border-[#7c3aed]' : 'border-[#2a2a38] opacity-70 hover:opacity-100'
                   }`}
                 >
@@ -131,7 +131,7 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           {/* Purchase Module */}
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <div className="mb-2 flex items-center gap-2 text-xs text-[#9898b4]">
               <span className="font-mono-code font-bold tracking-wider text-[#9d5cf6]">{product.brand}</span>
               <span aria-hidden="true">·</span>
@@ -213,11 +213,11 @@ export const ProductDetailPage: React.FC = () => {
             </div>
 
             {/* Actions */}
-            <div className="mb-6 flex flex-wrap items-center gap-3">
+            <div className="mb-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => addToCart(product.id, qty, selectedColor)}
-                className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-[#7c3aed] px-6 py-3 text-sm font-bold text-white shadow-[0_6px_22px_rgba(124,58,237,0.4)] transition-colors hover:bg-[#9d5cf6] whitespace-nowrap"
+                className="inline-flex min-h-[46px] min-w-[155px] flex-1 items-center justify-center gap-2 rounded-full bg-[#7c3aed] px-5 py-3 text-sm font-bold text-white shadow-[0_6px_22px_rgba(124,58,237,0.4)] transition-colors hover:bg-[#9d5cf6] whitespace-nowrap"
               >
                 <ShoppingCart className="h-4 w-4" />
                 افزودن به سبد خرید
@@ -228,7 +228,7 @@ export const ProductDetailPage: React.FC = () => {
                   addToCart(product.id, qty, selectedColor);
                   navigate({ page: 'cart' });
                 }}
-                className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full border border-[#7c3aed] px-6 py-3 text-sm font-bold text-[#9d5cf6] transition-colors hover:bg-[#7c3aed] hover:text-white whitespace-nowrap"
+                className="inline-flex min-h-[46px] min-w-[115px] flex-1 items-center justify-center gap-2 rounded-full border border-[#7c3aed] px-5 py-3 text-sm font-bold text-[#9d5cf6] transition-colors hover:bg-[#7c3aed] hover:text-white whitespace-nowrap"
               >
                 <Zap className="h-4 w-4" />
                 خرید فوری
@@ -248,7 +248,7 @@ export const ProductDetailPage: React.FC = () => {
             </div>
 
             {/* Highlights */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="flex items-center gap-3 rounded-2xl border border-[#2a2a38] bg-[#16161f] p-3.5">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7c3aed]/15 text-[#9d5cf6]">
                   <Truck className="h-4 w-4" />
@@ -267,7 +267,7 @@ export const ProductDetailPage: React.FC = () => {
 
         {/* Description / Specs / Reviews Tabs */}
         <div className="mt-14">
-          <div className="mb-5 flex gap-1.5 rounded-xl bg-[#111118] p-1.5">
+          <div className="mb-5 flex gap-1 rounded-xl bg-[#111118] p-1 sm:gap-1.5 sm:p-1.5">
             {[
               { id: 'desc' as const, label: 'توضیحات تکمیلی' },
               { id: 'specs' as const, label: 'مشخصات فنی' },
@@ -277,7 +277,7 @@ export const ProductDetailPage: React.FC = () => {
                 key={t.id}
                 type="button"
                 onClick={() => setActiveTab(t.id)}
-                className={`flex-1 rounded-lg py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`flex-1 rounded-lg px-1.5 py-2.5 text-[11px] font-semibold transition-colors sm:px-3 sm:text-sm ${
                   activeTab === t.id ? 'bg-[#16161f] text-white' : 'text-[#9898b4] hover:text-white'
                 }`}
               >
@@ -286,7 +286,7 @@ export const ProductDetailPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="rounded-2xl border border-[#2a2a38] bg-[#16161f] p-6">
+          <div className="rounded-2xl border border-[#2a2a38] bg-[#16161f] p-4 sm:p-6">
             {activeTab === 'desc' && (
               <div>
                 <p className="mb-4 text-sm leading-loose text-[#9898b4]">

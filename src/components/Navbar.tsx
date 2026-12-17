@@ -66,12 +66,12 @@ export const Navbar: React.FC = () => {
           scrolled ? 'bg-[#0a0a0f]/95 shadow-[0_8px_30px_rgba(0,0,0,0.45)] backdrop-blur-xl' : 'bg-[#0a0a0f]/85 backdrop-blur-lg'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-6 sm:px-6 lg:gap-8 lg:px-8">
           {/* Zone 1: Brand Wordmark */}
           <button
             type="button"
             onClick={() => go('home')}
-            className="font-brand shrink-0 whitespace-nowrap text-xl font-black tracking-widest text-white focus-visible:outline-2 focus-visible:outline-[#7c3aed]"
+            className="font-brand shrink-0 whitespace-nowrap text-base font-black tracking-wider text-white focus-visible:outline-2 focus-visible:outline-[#7c3aed] sm:text-xl sm:tracking-widest"
           >
             CRESC<span className="text-[#9d5cf6]">ENDO</span>
           </button>
@@ -99,7 +99,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Zone 3: Primary Action & Compact Utilities */}
-          <div className="flex shrink-0 items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <button
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
@@ -113,7 +113,7 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={() => go('wishlist')}
               aria-label="لیست علاقه‌مندی‌ها"
-              className={`relative inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
+              className={`relative inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors sm:h-10 sm:w-10 ${
                 route.page === 'wishlist'
                   ? 'border-[#f43f5e] bg-[#f43f5e]/15 text-[#f43f5e]'
                   : 'border-[#2a2a38] bg-[#16161f] text-[#9898b4] hover:border-[#7c3aed] hover:text-white'
@@ -131,7 +131,7 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={() => go('cart')}
               aria-label="سبد خرید"
-              className={`relative inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
+              className={`relative inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors sm:h-10 sm:w-10 ${
                 route.page === 'cart'
                   ? 'border-[#7c3aed] bg-[#7c3aed]/20 text-[#9d5cf6]'
                   : 'border-[#2a2a38] bg-[#16161f] text-[#9898b4] hover:border-[#7c3aed] hover:text-white'
@@ -150,10 +150,10 @@ export const Navbar: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setDropdownOpen((v) => !v)}
-                  className="inline-flex h-10 items-center gap-2 rounded-full border border-[#2a2a38] bg-[#16161f] px-3.5 text-xs font-semibold text-[#f1f1f8] transition-colors hover:border-[#7c3aed] whitespace-nowrap shrink-0"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#2a2a38] bg-[#16161f] px-2.5 text-xs font-semibold text-[#f1f1f8] transition-colors hover:border-[#7c3aed] whitespace-nowrap shrink-0 sm:h-10 sm:gap-2 sm:px-3.5"
                 >
                   <User className="h-4 w-4 text-[#9d5cf6]" />
-                  <span className="max-w-24 truncate">{currentUser.name.split(' ')[0]}</span>
+                  <span className="max-w-14 truncate sm:max-w-24">{currentUser.name.split(' ')[0]}</span>
                 </button>
                 {dropdownOpen && (
                   <div className="absolute left-0 mt-2 w-48 overflow-hidden rounded-xl border border-[#2a2a38] bg-[#16161f] p-1.5 shadow-2xl">
@@ -200,9 +200,10 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => go('login')}
-                className="inline-flex h-10 items-center justify-center rounded-full bg-[#7c3aed] px-5 text-xs font-semibold text-white shadow-[0_4px_16px_rgba(124,58,237,0.35)] transition-all hover:bg-[#9d5cf6] whitespace-nowrap shrink-0"
+                className="inline-flex h-9 items-center justify-center rounded-full bg-[#7c3aed] px-3 text-[11px] font-semibold text-white shadow-[0_4px_16px_rgba(124,58,237,0.35)] transition-all hover:bg-[#9d5cf6] whitespace-nowrap shrink-0 sm:h-10 sm:px-5 sm:text-xs"
               >
-                ورود / ثبت‌نام
+                <span className="sm:hidden">ورود</span>
+                <span className="hidden sm:inline">ورود / ثبت‌نام</span>
               </button>
             )}
 
@@ -210,7 +211,7 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="باز کردن منو"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2a2a38] bg-[#16161f] text-[#f1f1f8] lg:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#2a2a38] bg-[#16161f] text-[#f1f1f8] sm:h-10 sm:w-10 lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>

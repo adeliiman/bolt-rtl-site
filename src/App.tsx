@@ -55,9 +55,9 @@ const AppShell: React.FC = () => {
   };
 
   return (
-    <div dir="rtl" className="flex min-h-screen flex-col bg-[#0a0a0f] text-[#f1f1f8]">
+    <div dir="rtl" className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-[#0a0a0f] text-[#f1f1f8]">
       {!hideChrome && <Navbar />}
-      <div className="flex-1">{renderPage()}</div>
+      <div className="min-w-0 flex-1">{renderPage()}</div>
       {!hideChrome && <Footer />}
       <Toast />
     </div>

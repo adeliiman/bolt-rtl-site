@@ -18,7 +18,7 @@ export const Toast: React.FC = () => {
     <div
       role="status"
       aria-live="polite"
-      className={`fixed bottom-6 left-6 z-[9999] flex max-w-xs items-center gap-3 rounded-2xl border border-[#2a2a38] bg-[#16161f]/95 px-4 py-3.5 shadow-2xl backdrop-blur-md transition-all duration-200 ${
+      className={`fixed bottom-5 right-4 left-4 z-[9999] flex items-center gap-3 rounded-2xl border border-[#2a2a38] bg-[#16161f]/95 px-4 py-3.5 shadow-2xl backdrop-blur-md transition-all duration-200 sm:right-auto sm:left-6 sm:max-w-sm ${
         toast.visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-12 opacity-0'
       }`}
     >

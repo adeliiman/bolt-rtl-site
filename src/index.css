@@ -1,6 +1,15 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: 'Estedad';
+  src: url('https://cdn.jsdelivr.net/gh/aminabedi68/Estedad@master/fonts/webfonts/FD(FarsiDigits)/Estedad-FD%5Bwght%5D.woff2')
+    format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg-primary: #0a0a0f;
   --bg-secondary: #111118;
@@ -24,16 +33,24 @@
   html {
     scroll-behavior: smooth;
     direction: rtl;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    font-family: 'Estedad', 'Vazirmatn', system-ui, -apple-system, sans-serif;
     font-size: 15px;
-    line-height: 1.7;
-    overflow-x: hidden;
+    line-height: 1.75;
+    overflow-x: clip;
+    max-width: 100%;
     -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -42,11 +59,11 @@
 }
 
 .font-brand {
-  font-family: 'Orbitron', 'Vazirmatn', sans-serif;
+  font-family: 'Orbitron', 'Estedad', sans-serif;
 }
 
 .font-mono-code {
-  font-family: 'IBM Plex Mono', 'Vazirmatn', monospace;
+  font-family: 'IBM Plex Mono', 'Estedad', monospace;
 }
 
 .tabular-nums {
@@ -79,7 +96,7 @@
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-12px);
+    transform: translateY(-10px);
   }
 }
 

@@ -67,7 +67,7 @@ export const CategoriesPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate({ page: 'products', category: 'headphones' })}
-            className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-3xl border border-[#2a2a38] bg-[#16161f] text-right transition-all duration-200 hover:-translate-y-1 hover:border-[#7c3aed] lg:col-span-8"
+            className="group relative flex min-h-[260px] min-w-0 flex-col justify-end overflow-hidden rounded-3xl border border-[#2a2a38] bg-[#16161f] text-right transition-all duration-200 hover:-translate-y-1 hover:border-[#7c3aed] sm:min-h-[340px] lg:col-span-8"
           >
             <img
               src={PROD_HEADPHONES_IMG}
@@ -76,21 +76,21 @@ export const CategoriesPage: React.FC = () => {
               className="absolute inset-0 h-full w-full object-cover opacity-45 transition-transform duration-300 group-hover:scale-105 group-hover:opacity-60"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/55 to-transparent" />
-            <div className="relative z-10 flex w-full items-end justify-between p-7">
-              <div>
+            <div className="relative z-10 flex w-full items-end justify-between gap-3 p-5 sm:p-7">
+              <div className="min-w-0">
                 <Headphones className="mb-3 h-8 w-8 text-[#9d5cf6]" />
-                <h2 className="mb-1 text-2xl font-black text-white">هدفون‌های استودیویی و بی‌سیم</h2>
+                <h2 className="mb-1 text-xl font-black text-white sm:text-2xl">هدفون‌های استودیویی و بی‌سیم</h2>
                 <div className="text-xs text-[#9898b4] tabular-nums">
                   {formatNumberFa(38)} محصول · شروع قیمت از {formatPriceFa(3200000)}
                 </div>
               </div>
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#7c3aed]/20 text-[#9d5cf6] transition-transform group-hover:-translate-x-1">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#7c3aed]/20 text-[#9d5cf6] transition-transform group-hover:-translate-x-1">
                 <ArrowLeft className="h-5 w-5" />
               </span>
             </div>
           </button>
 
-          <div className="flex flex-col gap-5 lg:col-span-4">
+          <div className="flex min-w-0 flex-col gap-5 lg:col-span-4">
             <button
               type="button"
               onClick={() => navigate({ page: 'products', category: 'earbuds' })}
@@ -141,7 +141,7 @@ export const CategoriesPage: React.FC = () => {
           <h2 className="text-2xl font-extrabold text-white">تمام دسته‌بندی‌ها</h2>
         </div>
 
-        <div className="mb-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="mb-14 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {CATEGORIES_LIST.map((cat) => (
             <button
               key={cat.id}
@@ -152,21 +152,21 @@ export const CategoriesPage: React.FC = () => {
                   category: cat.slug === 'all' ? undefined : cat.slug,
                 })
               }
-              className="group flex flex-col items-center rounded-2xl border border-[#2a2a38] bg-[#16161f] p-6 text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#7c3aed] hover:shadow-[0_10px_28px_rgba(124,58,237,0.2)]"
+              className="group flex flex-col items-center rounded-2xl border border-[#2a2a38] bg-[#16161f] p-4 text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#7c3aed] hover:shadow-[0_10px_28px_rgba(124,58,237,0.2)] sm:p-6"
             >
-              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#7c3aed]/25 bg-gradient-to-br from-[#7c3aed]/20 to-[#06b6d4]/10">
+              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#7c3aed]/25 bg-gradient-to-br from-[#7c3aed]/20 to-[#06b6d4]/10 sm:mb-4 sm:h-16 sm:w-16">
                 {renderIcon(cat.iconKey)}
               </div>
-              <div className="mb-1 text-sm font-bold text-[#f1f1f8]">{cat.name}</div>
+              <div className="mb-1 text-xs font-bold text-[#f1f1f8] sm:text-sm">{cat.name}</div>
               <div className="text-xs text-[#6c6c84] tabular-nums">{formatNumberFa(cat.count)} محصول</div>
             </button>
           ))}
         </div>
 
         {/* Gaming Banner */}
-        <div className="relative overflow-hidden rounded-3xl border border-[#7c3aed]/30 bg-gradient-to-br from-[#0e0620] via-[#170936] to-[#0b1529] p-8 sm:p-10">
+        <div className="relative overflow-hidden rounded-3xl border border-[#7c3aed]/30 bg-gradient-to-br from-[#0e0620] via-[#170936] to-[#0b1529] p-6 sm:p-10">
           <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
-            <div className="md:col-span-8">
+            <div className="min-w-0 md:col-span-8">
               <div className="mb-2 text-xs font-bold text-[#9d5cf6]">تازه‌رسیده</div>
               <h2 className="mb-3 text-2xl font-black text-white sm:text-3xl">
                 تجهیزات صوتی گیمینگ <span className="gradient-text">نسل جدید</span>

@@ -32,17 +32,17 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#0a0a0f] to-[#110a1f] px-4 py-16">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#0a0a0f] to-[#110a1f] px-4 pt-20 pb-12 sm:py-16">
       <button
         type="button"
         onClick={() => navigate({ page: 'home' })}
-        className="absolute top-6 right-6 inline-flex items-center gap-1.5 text-xs font-medium text-[#9898b4] hover:text-[#9d5cf6]"
+        className="absolute top-6 right-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#9898b4] hover:text-[#9d5cf6] sm:right-6"
       >
         <ArrowRight className="h-4 w-4" />
         بازگشت به فروشگاه
       </button>
 
-      <div className="relative z-10 w-full max-w-md rounded-3xl border border-[#2a2a38] bg-[#16161f] p-8 shadow-2xl sm:p-10">
+      <div className="relative z-10 w-full max-w-md rounded-3xl border border-[#2a2a38] bg-[#16161f] p-6 shadow-2xl sm:p-10">
         <div className="mb-6 text-center">
           <button
             type="button"
@@ -133,9 +133,9 @@ export const LoginPage: React.FC = () => {
         </p>
 
         <div className="mt-6 rounded-2xl border border-[#7c3aed]/25 bg-[#7c3aed]/10 p-4">
-          <div className="mb-1.5 flex items-center justify-between">
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9d5cf6]">
-              <Info className="h-3.5 w-3.5" />
+              <Info className="h-3.5 w-3.5 shrink-0" />
               اطلاعات ورود آزمایشی (مدیر)
             </span>
             <button
@@ -146,7 +146,7 @@ export const LoginPage: React.FC = () => {
               تکمیل خودکار
             </button>
           </div>
-          <div className="font-mono-code text-xs text-[#9898b4]">admin@crescendo.store · admin123</div>
+          <div className="font-mono-code break-all text-xs text-[#9898b4]">admin@crescendo.store · admin123</div>
         </div>
       </div>
     </div>
@@ -196,17 +196,17 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#0a0a0f] to-[#110a1f] px-4 py-16">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#0a0a0f] to-[#110a1f] px-4 pt-20 pb-12 sm:py-16">
       <button
         type="button"
         onClick={() => navigate({ page: 'home' })}
-        className="absolute top-6 right-6 inline-flex items-center gap-1.5 text-xs font-medium text-[#9898b4] hover:text-[#9d5cf6]"
+        className="absolute top-6 right-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#9898b4] hover:text-[#9d5cf6] sm:right-6"
       >
         <ArrowRight className="h-4 w-4" />
         بازگشت به فروشگاه
       </button>
 
-      <div className="relative z-10 w-full max-w-lg rounded-3xl border border-[#2a2a38] bg-[#16161f] p-8 shadow-2xl sm:p-10">
+      <div className="relative z-10 w-full max-w-lg rounded-3xl border border-[#2a2a38] bg-[#16161f] p-6 shadow-2xl sm:p-10">
         <div className="mb-6 text-center">
           <button
             type="button"

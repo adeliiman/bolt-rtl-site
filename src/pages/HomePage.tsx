@@ -91,15 +91,15 @@ export const HomePage: React.FC = () => {
           style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.12) 0%, transparent 70%)' }}
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="min-w-0 lg:col-span-6">
               <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#9d5cf6]">
                 <Zap className="h-4 w-4" />
                 <span>کلکسیون جدید ۱۴۰۵ · تجهیزات صوتی مرجع</span>
               </div>
 
-              <h1 className="mb-6 text-4xl leading-[1.2] font-black text-white sm:text-5xl lg:text-[3.6rem]">
+              <h1 className="mb-6 text-3xl leading-[1.2] font-black text-white sm:text-5xl lg:text-[3.6rem]">
                 <span className="gradient-text">صدایی که</span>
                 <br />
                 به روح شما
@@ -146,9 +146,9 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="relative flex items-center justify-center lg:col-span-6">
+            <div className="relative flex min-w-0 items-center justify-center lg:col-span-6">
               <div
-                className="animate-pulse-ring pointer-events-none absolute h-80 w-80 rounded-full sm:h-[420px] sm:w-[420px]"
+                className="animate-pulse-ring pointer-events-none absolute h-64 w-64 rounded-full sm:h-[420px] sm:w-[420px]"
                 style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.28) 0%, transparent 66%)' }}
               />
               <div className="animate-float relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-[#2a2a38] bg-[#14141e]/80 shadow-[0_24px_70px_rgba(124,58,237,0.35)]">
@@ -249,13 +249,13 @@ export const HomePage: React.FC = () => {
       {/* SALE BANNER */}
       <section className="py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl border border-[#7c3aed]/35 bg-gradient-to-br from-[#0e0620] via-[#170936] to-[#0b1529] p-8 sm:p-12">
+          <div className="relative overflow-hidden rounded-3xl border border-[#7c3aed]/35 bg-gradient-to-br from-[#0e0620] via-[#170936] to-[#0b1529] p-6 sm:p-12">
             <div
               className="pointer-events-none absolute -top-20 -left-20 h-72 w-72 rounded-full blur-3xl"
               style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.3) 0%, transparent 70%)' }}
             />
             <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-7">
+              <div className="min-w-0 lg:col-span-7">
                 <div className="mb-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#9d5cf6]">
                   <Zap className="h-4 w-4" />
                   <span>پیشنهاد محدود فصل</span>
@@ -296,7 +296,7 @@ export const HomePage: React.FC = () => {
                 </button>
               </div>
 
-              <div className="flex flex-col items-center justify-center gap-4 lg:col-span-5">
+              <div className="flex min-w-0 flex-col items-center justify-center gap-4 lg:col-span-5">
                 <div className="rounded-2xl bg-[#f43f5e] px-6 py-3 text-center text-xl font-black text-white shadow-[0_10px_30px_rgba(244,63,94,0.4)] -rotate-3 sm:text-2xl">
                   تا ۵۰٪ تخفیف
                 </div>
@@ -343,7 +343,7 @@ export const HomePage: React.FC = () => {
       {/* TRUST BADGES */}
       <section className="py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { icon: Truck, title: 'ارسال رایگان', desc: 'سفارش‌های بالای ۵ میلیون تومان' },
               { icon: ShieldCheck, title: '۲ سال گارانتی', desc: 'ضمانت اصالت و سلامت فنی' },
@@ -410,7 +410,7 @@ export const HomePage: React.FC = () => {
       {/* NEWSLETTER */}
       <section className="py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-[#7c3aed]/25 bg-gradient-to-br from-[#7c3aed]/15 to-[#06b6d4]/10 p-8 text-center sm:p-12">
+          <div className="rounded-3xl border border-[#7c3aed]/25 bg-gradient-to-br from-[#7c3aed]/15 to-[#06b6d4]/10 p-6 text-center sm:p-12">
             <div className="mb-2 text-xs font-bold tracking-wider text-[#9d5cf6]">خبرنامه کرشندو</div>
             <h2 className="mb-2 text-2xl font-extrabold text-white sm:text-3xl">از جدیدترین تخفیف‌ها باخبر شوید</h2>
             <p className="mx-auto mb-6 max-w-lg text-sm text-[#9898b4]">
@@ -423,7 +423,7 @@ export const HomePage: React.FC = () => {
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
                 placeholder="ایمیل خود را وارد کنید..."
-                className="flex-1 rounded-full border border-[#2a2a38] bg-[#111118] px-5 py-3 text-sm text-[#f1f1f8] placeholder-[#6c6c84] focus:border-[#7c3aed] focus:outline-none"
+                className="min-w-0 flex-1 rounded-full border border-[#2a2a38] bg-[#111118] px-5 py-3 text-sm text-[#f1f1f8] placeholder-[#6c6c84] focus:border-[#7c3aed] focus:outline-none"
               />
               <button
                 type="submit"

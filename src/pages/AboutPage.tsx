@@ -26,8 +26,8 @@ export const AboutPage: React.FC = () => {
       {/* Story Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0a0a0f] via-[#110a1e] to-[#0a1428] py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="min-w-0 lg:col-span-6">
               <div className="mb-3 text-xs font-bold tracking-wider text-[#9d5cf6]">داستان ما</div>
               <h1 className="mb-5 text-3xl leading-snug font-black text-white sm:text-4xl lg:text-5xl">
                 ساخته‌شده برای
@@ -53,7 +53,7 @@ export const AboutPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="relative lg:col-span-6">
+            <div className="relative min-w-0 lg:col-span-6">
               <div className="overflow-hidden rounded-3xl border border-[#2a2a38] shadow-2xl">
                 <img
                   src={ABOUT_STUDIO_IMG}
@@ -95,8 +95,8 @@ export const AboutPage: React.FC = () => {
       {/* Mission */}
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="min-w-0 lg:col-span-6">
               <div className="overflow-hidden rounded-3xl border border-[#2a2a38] shadow-2xl">
                 <img
                   src={PROD_STUDIO_MAX_IMG}
@@ -106,7 +106,7 @@ export const AboutPage: React.FC = () => {
                 />
               </div>
             </div>
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <div className="mb-2 text-xs font-bold text-[#9d5cf6]">ماموریت ما</div>
               <h2 className="mb-4 text-2xl font-black text-white sm:text-3xl">صدا بدون هیچ سازشی</h2>
               <p className="mb-4 text-sm leading-loose text-[#9898b4]">
@@ -190,17 +190,17 @@ export const AboutPage: React.FC = () => {
             <h2 className="text-2xl font-black text-white sm:text-3xl">آشنایی با اعضای کرشندو</h2>
           </div>
 
-          <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-4">
             {TEAM_MEMBERS.map((m, idx) => (
               <div
                 key={m.name}
                 className="overflow-hidden rounded-3xl border border-[#2a2a38] bg-[#16161f] text-center transition-all hover:-translate-y-1 hover:border-[#7c3aed]/50"
               >
                 <div
-                  className="flex h-44 items-center justify-center bg-gradient-to-br from-[#1b162d] via-[#151523] to-[#101c28]"
+                  className="flex h-36 items-center justify-center bg-gradient-to-br from-[#1b162d] via-[#151523] to-[#101c28] sm:h-44"
                 >
                   <div
-                    className={`flex h-20 w-20 items-center justify-center rounded-full border-2 text-xl font-black text-white ${
+                    className={`flex h-16 w-16 items-center justify-center rounded-full border-2 text-lg font-black text-white sm:h-20 sm:w-20 sm:text-xl ${
                       idx % 2 === 0
                         ? 'border-[#7c3aed] bg-[#7c3aed]/20'
                         : 'border-[#06b6d4] bg-[#06b6d4]/20'
@@ -209,9 +209,9 @@ export const AboutPage: React.FC = () => {
                     {m.initials}
                   </div>
                 </div>
-                <div className="p-5">
-                  <div className="text-sm font-bold text-white">{m.name}</div>
-                  <div className="mt-1 text-xs text-[#9d5cf6]">{m.role}</div>
+                <div className="p-3.5 sm:p-5">
+                  <div className="text-xs font-bold text-white sm:text-sm">{m.name}</div>
+                  <div className="mt-1 text-[11px] text-[#9d5cf6] sm:text-xs">{m.role}</div>
                 </div>
               </div>
             ))}
