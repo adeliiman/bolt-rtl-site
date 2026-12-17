@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Orders – CRESCENDO</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .order-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      margin-bottom: 16px;
+    }
+    .order-card:hover { border-color: rgba(124,58,237,0.3); }
+    .order-header {
+      padding: 16px 20px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .order-body { padding: 20px; }
+    .order-timeline { position: relative; padding-left: 24px; }
+    .timeline-item { position: relative; padding-bottom: 20px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before { content: ''; position: absolute; left: -20px; top: 6px; width: 2px; bottom: -8px; background: var(--border); }
+    .timeline-item:last-child::before { display: none; }
+    .timeline-dot { position: absolute; left: -24px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--border); border: 2px solid var(--bg-card); }
+    .timeline-dot.done { background: var(--success); }
+    .timeline-dot.active { background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar-custom" id="mainNav">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between py-3 w-100 gap-3">
+      <a href="index.html" class="navbar-brand-custom flex-shrink-0">CRESC<span>ENDO</span></a>
+      <div class="d-none d-lg-flex align-items-center gap-1">
+        <a href="index.html" class="nav-link-custom">Home</a>
+        <a href="products.html" class="nav-link-custom">Products</a>
+        <a href="categories.html" class="nav-link-custom">Categories</a>
+      </div>
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <a href="wishlist.html" class="btn-icon nav-cart-badge"><i class="bi bi-heart"></i><span class="badge-count wish-badge-count" style="display:none">0</span></a>
+        <a href="cart.html" class="btn-icon nav-cart-badge"><i class="bi bi-bag"></i><span class="badge-count cart-badge-count" style="display:none">0</span></a>
+        <div class="nav-guest d-flex align-items-center gap-2"><a href="login.html" class="btn-outline-accent btn-sm">Login</a></div>
+        <div class="nav-user" style="display:none">
+          <div class="dropdown"><button class="btn-icon" data-bs-toggle="dropdown"><i class="bi bi-person-circle" style="font-size:20px"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end" style="background:var(--bg-card);border:1px solid var(--border)">
+              <li><a class="dropdown-item text-light" href="profile.html"><i class="bi bi-person me-2"></i><span class="nav-username"></span></a></li>
+              <li><a class="dropdown-item text-light" href="orders.html"><i class="bi bi-box me-2"></i>My Orders</a></li>
+              <li><hr class="dropdown-divider" style="border-color:var(--border)"></li>
+              <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb-custom">
+      <a href="index.html">Home</a><span class="sep"><i class="bi bi-chevron-right"></i></span>
+      <a href="profile.html">Profile</a><span class="sep"><i class="bi bi-chevron-right"></i></span>
+      <span class="current">My Orders</span>
+    </div>
+    <h1 class="section-title mt-2">My Orders</h1>
+  </div>
+</div>
+
+<div class="container py-5">
+  <!-- Filter tabs -->
+  <div class="d-flex gap-2 mb-4 flex-wrap">
+    <button class="btn-accent btn-sm" onclick="filterOrders('all',this)">All Orders</button>
+    <button class="btn-outline-accent btn-sm" onclick="filterOrders('pending',this)">Pending</button>
+    <button class="btn-outline-accent btn-sm" onclick="filterOrders('processing',this)">Processing</button>
+    <button class="btn-outline-accent btn-sm" onclick="filterOrders('shipped',this)">Shipped</button>
+    <button class="btn-outline-accent btn-sm" onclick="filterOrders('delivered',this)">Delivered</button>
+  </div>
+
+  <div id="ordersList"></div>
+
+  <!-- Order Detail Modal -->
+  <div class="modal fade" id="orderModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg)">
+        <div class="modal-header" style="border-color:var(--border)">
+          <h5 class="modal-title" id="modalOrderId">Order Details</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer-main">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 CRESCENDO. All rights reserved.</span>
+      <a href="profile.html" class="footer-link" style="margin:0">Back to Profile</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+<script>
+  const statusConfig = {
+    pending: { label: 'Pending', class: 'status-pending', icon: 'clock' },
+    processing: { label: 'Processing', class: 'status-processing', icon: 'gear' },
+    shipped: { label: 'Shipped', class: 'status-shipped', icon: 'truck' },
+    delivered: { label: 'Delivered', class: 'status-delivered', icon: 'check-circle-fill' },
+    cancelled: { label: 'Cancelled', class: 'status-cancelled', icon: 'x-circle' }
+  };
+
+  let activeFilter = 'all';
+
+  function filterOrders(filter, btn) {
+    activeFilter = filter;
+    document.querySelectorAll('.order-filter-btn').forEach(b => b.className = 'btn-outline-accent btn-sm order-filter-btn');
+    if (btn) btn.className = 'btn-accent btn-sm order-filter-btn';
+    renderOrders();
+  }
+
+  function renderOrders() {
+    const filtered = activeFilter === 'all' ? STORE.orders : STORE.orders.filter(o => o.status === activeFilter);
+    if (filtered.length === 0) {
+      document.getElementById('ordersList').innerHTML = `
+        <div class="wishlist-empty"><i class="bi bi-box-seam" style="font-size:48px;color:var(--text-muted);display:block;margin-bottom:16px"></i>
+        <h5>No orders found</h5><p>Try a different filter</p></div>`;
+      return;
+    }
+    document.getElementById('ordersList').innerHTML = filtered.map(order => {
+      const sc = statusConfig[order.status];
+      const items = STORE.products.slice(0, order.items);
+      return `
+      <div class="order-card">
+        <div class="order-header">
+          <div class="d-flex align-items-center gap-3">
+            <div>
+              <div style="font-size:14px;font-weight:700">${order.id}</div>
+              <div style="font-size:12px;color:var(--text-muted)">${order.date}</div>
+            </div>
+            <span class="status-badge ${sc.class}"><i class="bi bi-${sc.icon}"></i> ${sc.label}</span>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div style="font-size:16px;font-weight:800">$${order.total}</div>
+            <button class="btn-outline-accent btn-sm" onclick="showOrderDetail('${order.id}')" data-bs-toggle="modal" data-bs-target="#orderModal">
+              <i class="bi bi-eye"></i> View
+            </button>
+          </div>
+        </div>
+        <div class="order-body">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div class="d-flex gap-2">
+              ${items.map(p => `<img src="${p.image}" style="width:56px;height:56px;object-fit:contain;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;padding:4px">`).join('')}
+            </div>
+            <div style="font-size:13px;color:var(--text-muted)">${order.items} item${order.items>1?'s':''}</div>
+          </div>
+          ${order.status === 'shipped' ? `
+          <div class="mt-3 p-3 rounded-3" style="background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.2)">
+            <div style="font-size:13px;font-weight:600;margin-bottom:4px"><i class="bi bi-truck text-accent me-2"></i>Tracking Number: TRK-8472-${order.id.slice(-3)}</div>
+            <div style="font-size:12px;color:var(--text-muted)">Expected delivery: July 12, 2026</div>
+          </div>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function showOrderDetail(orderId) {
+    const order = STORE.orders.find(o => o.id === orderId);
+    const sc = statusConfig[order.status];
+    const items = STORE.products.slice(0, order.items);
+    document.getElementById('modalOrderId').textContent = orderId;
+
+    const steps = ['pending','processing','shipped','delivered'];
+    const currentStep = steps.indexOf(order.status);
+
+    document.getElementById('modalBody').innerHTML = `
+      <!-- Progress -->
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        ${steps.map((s,i) => `
+          <div class="d-flex align-items-center gap-2">
+            <div style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;
+              background:${i<=currentStep?'var(--accent)':'var(--bg-secondary)'};
+              color:${i<=currentStep?'#fff':'var(--text-muted)'};
+              box-shadow:${i===currentStep?'0 0 12px var(--accent-glow)':'none'}">${i+1}</div>
+            <span style="font-size:13px;font-weight:600;color:${i<=currentStep?'var(--text-primary)':'var(--text-muted)'}">
+              ${s.charAt(0).toUpperCase()+s.slice(1)}
+            </span>
+          </div>
+          ${i<3?`<div style="flex:1;height:2px;min-width:20px;background:${i<currentStep?'var(--accent)':'var(--border)'}"></div>`:''}`).join('')}
+      </div>
+      <!-- Items -->
+      <h6 style="font-weight:700;margin-bottom:12px">Items</h6>
+      ${items.map(p => `
+        <div class="d-flex align-items-center gap-3 mb-3 p-2 rounded-3" style="background:var(--bg-secondary)">
+          <img src="${p.image}" style="width:60px;height:60px;object-fit:contain;flex-shrink:0">
+          <div class="flex-fill">
+            <div style="font-weight:600;font-size:14px">${p.name}</div>
+            <div style="font-size:12px;color:var(--text-muted)">${p.brand}</div>
+          </div>
+          <div style="font-weight:700">$${p.price}</div>
+        </div>`).join('')}
+      <!-- Summary -->
+      <div style="border-top:1px solid var(--border);padding-top:16px;margin-top:16px">
+        <div class="summary-row"><span style="color:var(--text-secondary)">Subtotal</span><span>$${(order.total*0.9).toFixed(0)}</span></div>
+        <div class="summary-row"><span style="color:var(--text-secondary)">Shipping</span><span style="color:var(--success)">Free</span></div>
+        <div class="summary-row" style="border:none"><span class="summary-total">Total</span><span class="summary-total text-accent">$${order.total}</span></div>
+      </div>`;
+  }
+
+  renderOrders();
+</script>
+</body>
+</html>

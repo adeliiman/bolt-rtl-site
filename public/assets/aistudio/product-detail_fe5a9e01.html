@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Detail – CRESCENDO</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .thumb-btn { width:72px;height:72px;border:2px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:var(--transition);background:var(--bg-secondary); }
+    .thumb-btn.active { border-color:var(--accent); }
+    .thumb-btn img { width:100%;height:100%;object-fit:contain; }
+    .color-swatch { width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:var(--transition); }
+    .color-swatch.active { border-color:var(--text-primary);transform:scale(1.15); }
+    .spec-row { display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px; }
+    .spec-label { color:var(--text-muted); }
+    .spec-val { font-weight:600; }
+    .review-item { padding:20px 0;border-bottom:1px solid var(--border); }
+    .progress-bar-custom { height:6px;background:var(--border);border-radius:3px;overflow:hidden; }
+    .progress-fill { height:100%;background:var(--warning);border-radius:3px; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar-custom" id="mainNav">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between py-3 w-100 gap-3">
+      <a href="index.html" class="navbar-brand-custom flex-shrink-0">CRESC<span>ENDO</span></a>
+      <div class="d-none d-lg-flex align-items-center gap-1">
+        <a href="index.html" class="nav-link-custom">Home</a>
+        <a href="products.html" class="nav-link-custom active">Products</a>
+        <a href="categories.html" class="nav-link-custom">Categories</a>
+        <a href="about.html" class="nav-link-custom">About</a>
+      </div>
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <a href="wishlist.html" class="btn-icon nav-cart-badge"><i class="bi bi-heart"></i><span class="badge-count wish-badge-count" style="display:none">0</span></a>
+        <a href="cart.html" class="btn-icon nav-cart-badge"><i class="bi bi-bag"></i><span class="badge-count cart-badge-count" style="display:none">0</span></a>
+        <div class="nav-guest d-flex align-items-center gap-2"><a href="login.html" class="btn-outline-accent btn-sm">Login</a></div>
+        <div class="nav-user" style="display:none">
+          <div class="dropdown"><button class="btn-icon" data-bs-toggle="dropdown"><i class="bi bi-person-circle" style="font-size:20px"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end" style="background:var(--bg-card);border:1px solid var(--border)">
+              <li><a class="dropdown-item text-light" href="profile.html"><i class="bi bi-person me-2"></i><span class="nav-username"></span></a></li>
+              <li><a class="dropdown-item text-light" href="orders.html"><i class="bi bi-box me-2"></i>My Orders</a></li>
+              <li><hr class="dropdown-divider" style="border-color:var(--border)"></li>
+              <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div style="padding-top:80px">
+  <div class="container py-4">
+    <div class="breadcrumb-custom" id="breadcrumb"></div>
+
+    <div class="row g-5 mt-1" id="productContent">
+      <!-- Dynamically rendered -->
+    </div>
+  </div>
+
+  <!-- Related Products -->
+  <div class="container py-4 pb-5">
+    <div class="section-header">
+      <div class="section-tag">You May Also Like</div>
+      <h2 class="section-title">Related Products</h2>
+    </div>
+    <div class="row g-4" id="relatedGrid"></div>
+  </div>
+</div>
+
+<footer class="footer-main">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 CRESCENDO. All rights reserved.</span>
+      <a href="products.html" class="footer-link" style="margin:0">Back to Products</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+<script>
+  const urlParams = new URLSearchParams(location.search);
+  const productId = parseInt(urlParams.get('id')) || 1;
+  let product = STORE.products.find(p => p.id === productId) || STORE.products[0];
+  let selectedQty = 1;
+  let activeThumb = 0;
+
+  const extraImages = [product.image, STORE.products[1].image, STORE.products[2].image, STORE.products[3].image];
+
+  function renderProduct() {
+    const discount = product.oldPrice ? Math.round((1-product.price/product.oldPrice)*100) : 0;
+    const wishlisted = isWishlisted(product.id);
+
+    document.getElementById('breadcrumb').innerHTML = `
+      <a href="index.html">Home</a><span class="sep"><i class="bi bi-chevron-right"></i></span>
+      <a href="products.html">Products</a><span class="sep"><i class="bi bi-chevron-right"></i></span>
+      <span class="current">${product.name}</span>`;
+
+    document.getElementById('productContent').innerHTML = `
+    <div class="col-lg-6">
+      <!-- Main Image -->
+      <div class="product-card-img rounded-4 mb-3" style="height:380px;display:flex;align-items:center;justify-content:center">
+        ${product.badge ? `<span class="product-badge badge-${product.badge}">${product.badge}</span>` : ''}
+        <img src="${extraImages[activeThumb]}" id="mainProductImg" alt="${product.name}"
+          style="max-height:320px;max-width:100%;object-fit:contain;filter:drop-shadow(0 20px 50px rgba(124,58,237,0.5));transition:var(--transition)">
+      </div>
+      <!-- Thumbnails -->
+      <div class="d-flex gap-2">
+        ${extraImages.map((img, i) => `
+          <button class="thumb-btn ${i===activeThumb?'active':''}" onclick="switchThumb(${i})">
+            <img src="${img}" alt="thumb ${i+1}">
+          </button>`).join('')}
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.2);padding:4px 14px;border-radius:50px;font-size:12px;color:var(--accent-light);margin-bottom:16px;font-weight:600;letter-spacing:1px">${product.brand}</div>
+      <h1 style="font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;margin-bottom:12px">${product.name}</h1>
+
+      <!-- Rating -->
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <div class="stars" style="font-size:16px">${starsHtml(product.rating)}</div>
+        <span style="font-size:14px;color:var(--text-secondary)">${product.rating} (${product.reviews.toLocaleString()} reviews)</span>
+        <span style="background:rgba(16,185,129,0.15);color:var(--success);font-size:12px;font-weight:700;padding:2px 10px;border-radius:50px">In Stock</span>
+      </div>
+
+      <!-- Price -->
+      <div class="d-flex align-items-center gap-14 mb-4">
+        <span style="font-size:2rem;font-weight:900;color:var(--text-primary)">$${product.price}</span>
+        ${product.oldPrice ? `<span class="price-old ms-3" style="font-size:16px">$${product.oldPrice}</span><span class="price-discount ms-2" style="font-size:14px">Save ${discount}%</span>` : ''}
+      </div>
+
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:24px">${product.desc} Crafted with precision engineering and premium materials for the ultimate listening experience.</p>
+
+      <!-- Color -->
+      <div class="mb-4">
+        <div style="font-size:13px;font-weight:700;color:var(--text-secondary);margin-bottom:10px">COLOR: <span id="colorName" style="color:var(--text-primary)">Midnight Black</span></div>
+        <div class="d-flex gap-2">
+          <div class="color-swatch active" style="background:#111" onclick="selectColor(this,'Midnight Black')"></div>
+          <div class="color-swatch" style="background:#1a3a5c" onclick="selectColor(this,'Ocean Blue')"></div>
+          <div class="color-swatch" style="background:#2d1a4a" onclick="selectColor(this,'Deep Purple')"></div>
+          <div class="color-swatch" style="background:#5a1a1a" onclick="selectColor(this,'Ruby Red')"></div>
+        </div>
+      </div>
+
+      <!-- Quantity -->
+      <div class="mb-4">
+        <div style="font-size:13px;font-weight:700;color:var(--text-secondary);margin-bottom:10px">QUANTITY</div>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="changeQty(-1)"><i class="bi bi-dash"></i></button>
+          <span class="qty-val" id="qtyDisplay">1</span>
+          <button class="qty-btn" onclick="changeQty(1)"><i class="bi bi-plus"></i></button>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="d-flex gap-3 mb-4 flex-wrap">
+        <button class="btn-accent flex-fill" onclick="handleAddToCart()">
+          <i class="bi bi-cart-plus"></i> Add to Cart
+        </button>
+        <button class="btn-outline-accent flex-fill" onclick="window.location='cart.html'" id="buyNowBtn">
+          <i class="bi bi-lightning-fill"></i> Buy Now
+        </button>
+        <button class="btn-icon ${wishlisted?'active':''}" id="wishBtn" onclick="handleWishlistBtn()" title="Add to Wishlist">
+          <i class="bi bi-heart${wishlisted?'-fill':''}"></i>
+        </button>
+      </div>
+
+      <!-- Features -->
+      <div class="d-flex gap-3 flex-wrap">
+        <div class="trust-badge" style="flex:1;min-width:140px;padding:12px">
+          <div class="trust-icon" style="width:36px;height:36px;font-size:16px"><i class="bi bi-truck"></i></div>
+          <div><div class="trust-title" style="font-size:12px">Free Shipping</div></div>
+        </div>
+        <div class="trust-badge" style="flex:1;min-width:140px;padding:12px">
+          <div class="trust-icon" style="width:36px;height:36px;font-size:16px"><i class="bi bi-shield-check"></i></div>
+          <div><div class="trust-title" style="font-size:12px">2 Year Warranty</div></div>
+        </div>
+      </div>
+    </div>`;
+
+    // Tabs
+    const tabsHtml = `
+    <div class="col-12 mt-4">
+      <div class="tabs-custom mb-4">
+        <button class="tab-btn active" onclick="switchTab('desc',this)">Description</button>
+        <button class="tab-btn" onclick="switchTab('specs',this)">Specifications</button>
+        <button class="tab-btn" onclick="switchTab('reviews',this)">Reviews (${product.reviews.toLocaleString()})</button>
+      </div>
+      <div id="tabDesc">
+        <div class="bg-dark-card border border-dark rounded-4 p-4">
+          <p style="color:var(--text-secondary);line-height:1.9">${product.desc} Our products are designed for those who refuse to compromise on audio quality. The ${product.name} features state-of-the-art drivers, premium materials, and advanced DSP technology to deliver an unparalleled listening experience.</p>
+          <ul style="color:var(--text-secondary);line-height:2;margin-top:16px">
+            <li>Advanced noise cancellation technology</li>
+            <li>40+ hours of battery life</li>
+            <li>Premium memory foam ear cushions</li>
+            <li>Foldable design for portability</li>
+            <li>Multipoint Bluetooth 5.3 connectivity</li>
+          </ul>
+        </div>
+      </div>
+      <div id="tabSpecs" style="display:none">
+        <div class="bg-dark-card border border-dark rounded-4 p-4">
+          <div class="spec-row"><span class="spec-label">Driver Size</span><span class="spec-val">40mm Dynamic</span></div>
+          <div class="spec-row"><span class="spec-label">Frequency Response</span><span class="spec-val">20Hz – 20kHz</span></div>
+          <div class="spec-row"><span class="spec-label">Impedance</span><span class="spec-val">32 Ohm</span></div>
+          <div class="spec-row"><span class="spec-label">Battery Life</span><span class="spec-val">40 Hours</span></div>
+          <div class="spec-row"><span class="spec-label">Charging Time</span><span class="spec-val">2 Hours</span></div>
+          <div class="spec-row"><span class="spec-label">Connectivity</span><span class="spec-val">Bluetooth 5.3, USB-C</span></div>
+          <div class="spec-row"><span class="spec-label">Weight</span><span class="spec-val">250g</span></div>
+          <div class="spec-row" style="border:none"><span class="spec-label">Warranty</span><span class="spec-val">2 Years</span></div>
+        </div>
+      </div>
+      <div id="tabReviews" style="display:none">
+        <div class="bg-dark-card border border-dark rounded-4 p-4">
+          <div class="row g-4 mb-4">
+            <div class="col-md-3 text-center">
+              <div style="font-size:4rem;font-weight:900">${product.rating}</div>
+              <div class="stars" style="font-size:20px;margin-bottom:8px">${starsHtml(product.rating)}</div>
+              <div style="font-size:13px;color:var(--text-muted)">${product.reviews.toLocaleString()} reviews</div>
+            </div>
+            <div class="col-md-9">
+              ${[5,4,3,2,1].map(n=>`
+              <div class="d-flex align-items-center gap-3 mb-2">
+                <span style="font-size:13px;color:var(--text-muted);width:14px">${n}</span>
+                <i class="bi bi-star-fill" style="color:var(--warning);font-size:12px"></i>
+                <div class="progress-bar-custom flex-fill"><div class="progress-fill" style="width:${n===5?70:n===4?20:n===3?7:n===2?2:1}%"></div></div>
+                <span style="font-size:13px;color:var(--text-muted);width:30px">${n===5?70:n===4?20:n===3?7:n===2?2:1}%</span>
+              </div>`).join('')}
+            </div>
+          </div>
+          ${['Alex M.','Sophie C.','James W.'].map((name,i)=>`
+          <div class="review-item">
+            <div class="d-flex justify-content-between mb-2">
+              <div class="d-flex align-items-center gap-2">
+                <div style="width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">${name[0]}</div>
+                <div><div style="font-weight:700;font-size:14px">${name}</div><div class="stars" style="font-size:12px">${starsHtml(5-i*0.5)}</div></div>
+              </div>
+              <span style="font-size:12px;color:var(--text-muted)">2 weeks ago</span>
+            </div>
+            <p style="font-size:14px;color:var(--text-secondary)">
+              ${['Absolutely love this product! The sound quality is incredible and the build quality feels premium.','Great noise cancellation, battery life is amazing. Totally worth the price!','Good product overall, very comfortable for long listening sessions.'][i]}
+            </p>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+    document.getElementById('productContent').insertAdjacentHTML('afterend', `<div class="container pb-5"><div class="row">${tabsHtml}</div></div>`);
+  }
+
+  function switchThumb(idx) {
+    activeThumb = idx;
+    document.querySelectorAll('.thumb-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+    document.getElementById('mainProductImg').src = extraImages[idx];
+  }
+
+  function selectColor(el, name) {
+    document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('colorName').textContent = name;
+  }
+
+  function changeQty(d) {
+    selectedQty = Math.max(1, selectedQty + d);
+    document.getElementById('qtyDisplay').textContent = selectedQty;
+  }
+
+  function handleAddToCart() {
+    addToCart(product.id, selectedQty);
+  }
+
+  function handleWishlistBtn() {
+    const added = toggleWishlist(product.id);
+    const btn = document.getElementById('wishBtn');
+    btn.querySelector('i').className = `bi bi-heart${added?'-fill':''}`;
+    btn.classList.toggle('active', added);
+  }
+
+  function switchTab(tab, btn) {
+    ['desc','specs','reviews'].forEach(t => {
+      document.getElementById('tabDesc') && (document.getElementById('tab'+t.charAt(0).toUpperCase()+t.slice(1)).style.display = t===tab ? 'block' : 'none');
+    });
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b===btn));
+  }
+
+  // Related products
+  const related = STORE.products.filter(p => p.id !== product.id && p.category === product.category).slice(0, 4);
+  document.getElementById('relatedGrid').innerHTML = related.map(p => `<div class="col-6 col-lg-3">${productCardHtml(p)}</div>`).join('');
+
+  renderProduct();
+</script>
+</body>
+</html>

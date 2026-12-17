@@ -1,0 +1,13 @@
+{
+  "name": "crescendo-store",
+  "version": "1.0.0",
+  "description": "CRESCENDO Premium Audio & Tech Store",
+  "scripts": {
+    "build": "echo 'Static site — no build step required'",
+    "dev": "serve . -p 3000",
+    "start": "serve . -p 3000"
+  },
+  "devDependencies": {
+    "serve": "^14.2.6"
+  }
+}

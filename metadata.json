@@ -1,0 +1,6 @@
+{
+  "name": "کرشندو | فروشگاه تجهیزات صوتی و فناوری",
+  "description": "فروشگاه اینترنتی کرشندو؛ عرضه تخصصی هدفون، ایرباد، اسپیکر و تجهیزات صوتی لوکس با طراحی فارسی راست‌به‌چپ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

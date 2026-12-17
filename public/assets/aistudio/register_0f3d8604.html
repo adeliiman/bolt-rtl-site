@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register – CRESCENDO</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="auth-page">
+  <a href="index.html" style="position:absolute;top:24px;left:24px;color:var(--text-muted);font-size:13px;display:flex;align-items:center;gap:6px;text-decoration:none" onmouseover="this.style.color='var(--accent-light)'" onmouseout="this.style.color='var(--text-muted)'">
+    <i class="bi bi-arrow-left"></i> Back to Store
+  </a>
+
+  <div class="auth-card" style="max-width:480px">
+    <div class="text-center mb-4">
+      <a href="index.html" class="navbar-brand-custom" style="font-size:24px;display:inline-block">CRESC<span>ENDO</span></a>
+    </div>
+
+    <h2 class="auth-title text-center">Create Account</h2>
+    <p class="auth-sub text-center">Join CRESCENDO today</p>
+
+    <form onsubmit="handleRegister(event)">
+      <div class="row g-3 mb-3">
+        <div class="col-6">
+          <label class="form-label-dark">First Name</label>
+          <input type="text" class="form-control-dark" id="firstName" placeholder="Ali" required>
+        </div>
+        <div class="col-6">
+          <label class="form-label-dark">Last Name</label>
+          <input type="text" class="form-control-dark" id="lastName" placeholder="Rezaei" required>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label-dark">Email Address</label>
+        <input type="email" class="form-control-dark" id="regEmail" placeholder="you@example.com" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label-dark">Password</label>
+        <div style="position:relative">
+          <input type="password" class="form-control-dark" id="regPassword" placeholder="Min 8 characters" required style="padding-right:44px" oninput="checkStrength(this.value)">
+          <button type="button" onclick="togglePwd('regPassword',this)" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer">
+            <i class="bi bi-eye"></i>
+          </button>
+        </div>
+        <!-- Password strength -->
+        <div class="d-flex gap-1 mt-2" id="strengthBars">
+          <div class="flex-fill" style="height:4px;border-radius:2px;background:var(--border)" id="sb1"></div>
+          <div class="flex-fill" style="height:4px;border-radius:2px;background:var(--border)" id="sb2"></div>
+          <div class="flex-fill" style="height:4px;border-radius:2px;background:var(--border)" id="sb3"></div>
+          <div class="flex-fill" style="height:4px;border-radius:2px;background:var(--border)" id="sb4"></div>
+        </div>
+        <div id="strengthLabel" style="font-size:11px;color:var(--text-muted);margin-top:4px"></div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label-dark">Confirm Password</label>
+        <input type="password" class="form-control-dark" id="regConfirm" placeholder="Repeat password" required>
+      </div>
+      <div class="mb-4 d-flex align-items-start gap-2">
+        <input type="checkbox" id="agreeTerms" style="accent-color:var(--accent);margin-top:2px" required>
+        <label for="agreeTerms" style="font-size:13px;color:var(--text-secondary);cursor:pointer">
+          I agree to the <a href="#" style="color:var(--accent-light)">Terms of Service</a> and <a href="#" style="color:var(--accent-light)">Privacy Policy</a>
+        </label>
+      </div>
+      <button type="submit" class="btn-accent w-100 justify-content-center" style="padding:14px">
+        <i class="bi bi-person-plus"></i> Create Account
+      </button>
+    </form>
+
+    <div class="divider-text"><span>or sign up with</span></div>
+    <div class="row g-2 mb-4">
+      <div class="col-6"><button class="social-btn"><i class="bi bi-google" style="color:#ea4335"></i> Google</button></div>
+      <div class="col-6"><button class="social-btn"><i class="bi bi-apple" style="color:#fff"></i> Apple</button></div>
+    </div>
+
+    <p class="text-center" style="font-size:14px;color:var(--text-muted)">
+      Already have an account? <a href="login.html" style="color:var(--accent-light);font-weight:600">Sign in</a>
+    </p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+<script>
+  function togglePwd(id, btn) {
+    const input = document.getElementById(id);
+    const isText = input.type === 'text';
+    input.type = isText ? 'password' : 'text';
+    btn.querySelector('i').className = isText ? 'bi bi-eye' : 'bi bi-eye-slash';
+  }
+
+  function checkStrength(val) {
+    let score = 0;
+    if (val.length >= 8) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+    const colors = ['var(--danger)', 'var(--warning)', 'var(--accent-2)', 'var(--success)'];
+    const labels = ['Weak', 'Fair', 'Good', 'Strong'];
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById('sb'+i).style.background = i <= score ? colors[score-1] : 'var(--border)';
+    }
+    document.getElementById('strengthLabel').textContent = val.length ? labels[score-1] || '' : '';
+    document.getElementById('strengthLabel').style.color = score > 0 ? colors[score-1] : 'var(--text-muted)';
+  }
+
+  function handleRegister(e) {
+    e.preventDefault();
+    const pwd = document.getElementById('regPassword').value;
+    const confirm = document.getElementById('regConfirm').value;
+    if (pwd !== confirm) { showToast('', 'Passwords do not match', 'error'); return; }
+    if (pwd.length < 8) { showToast('', 'Password must be at least 8 characters', 'error'); return; }
+
+    const user = {
+      name: document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value,
+      email: document.getElementById('regEmail').value,
+      role: 'user'
+    };
+    currentUser = user;
+    localStorage.setItem('user', JSON.stringify(user));
+    showToast('', 'Account created! Welcome, ' + user.name + '!');
+    setTimeout(() => window.location.href = 'profile.html', 1200);
+  }
+</script>
+</body>
+</html>

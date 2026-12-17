@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout – CRESCENDO</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .payment-method {
+      background: var(--bg-secondary);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .payment-method.selected { border-color: var(--accent); background: rgba(124,58,237,0.08); }
+    .payment-method input[type=radio] { accent-color: var(--accent); }
+    .card-input-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<nav class="navbar-custom" id="mainNav">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between py-3 w-100 gap-3">
+      <a href="index.html" class="navbar-brand-custom flex-shrink-0">CRESC<span>ENDO</span></a>
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <a href="cart.html" class="btn-icon nav-cart-badge"><i class="bi bi-bag"></i><span class="badge-count cart-badge-count" style="display:none">0</span></a>
+        <div class="nav-guest d-flex align-items-center gap-2"><a href="login.html" class="btn-outline-accent btn-sm">Login</a></div>
+        <div class="nav-user" style="display:none">
+          <div class="dropdown"><button class="btn-icon" data-bs-toggle="dropdown"><i class="bi bi-person-circle" style="font-size:20px"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end" style="background:var(--bg-card);border:1px solid var(--border)">
+              <li><a class="dropdown-item text-light" href="profile.html"><i class="bi bi-person me-2"></i><span class="nav-username"></span></a></li>
+              <li><hr class="dropdown-divider" style="border-color:var(--border)"></li>
+              <li><a class="dropdown-item text-danger" href="#" onclick="logout()">Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1 class="section-title mt-2 pt-3">Checkout</h1>
+    <!-- Steps -->
+    <div class="checkout-steps mt-4">
+      <div class="step done" id="step1">
+        <div class="step-num"><i class="bi bi-check-lg"></i></div>
+        <div class="step-label">Cart</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step active" id="step2">
+        <div class="step-num">2</div>
+        <div class="step-label">Shipping</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="step3">
+        <div class="step-num">3</div>
+        <div class="step-label">Payment</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="step4">
+        <div class="step-num">4</div>
+        <div class="step-label">Confirm</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row g-4">
+    <!-- Left: Forms -->
+    <div class="col-lg-7">
+
+      <!-- Step 2: Shipping -->
+      <div id="shippingForm">
+        <div class="bg-dark-card border border-dark rounded-4 p-4 mb-4">
+          <h5 style="font-weight:700;margin-bottom:20px"><i class="bi bi-geo-alt me-2 text-accent"></i>Shipping Address</h5>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label-dark">First Name</label><input type="text" class="form-control-dark" id="shFirstName" placeholder="Ali" required></div>
+            <div class="col-md-6"><label class="form-label-dark">Last Name</label><input type="text" class="form-control-dark" id="shLastName" placeholder="Rezaei" required></div>
+            <div class="col-12"><label class="form-label-dark">Email</label><input type="email" class="form-control-dark" id="shEmail" placeholder="you@example.com" required></div>
+            <div class="col-12"><label class="form-label-dark">Phone</label><input type="tel" class="form-control-dark" placeholder="+1 800 000 0000" required></div>
+            <div class="col-12"><label class="form-label-dark">Address Line 1</label><input type="text" class="form-control-dark" placeholder="123 Sound Avenue" required></div>
+            <div class="col-12"><label class="form-label-dark">Address Line 2</label><input type="text" class="form-control-dark" placeholder="Apt, Suite, etc. (optional)"></div>
+            <div class="col-md-6"><label class="form-label-dark">City</label><input type="text" class="form-control-dark" placeholder="Los Angeles" required></div>
+            <div class="col-md-3"><label class="form-label-dark">State</label><input type="text" class="form-control-dark" placeholder="CA" required></div>
+            <div class="col-md-3"><label class="form-label-dark">ZIP Code</label><input type="text" class="form-control-dark" placeholder="90001" required></div>
+            <div class="col-12">
+              <label class="form-label-dark">Country</label>
+              <select class="form-control-dark">
+                <option>United States</option>
+                <option>Canada</option>
+                <option>United Kingdom</option>
+                <option>Germany</option>
+                <option>Iran</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shipping Method -->
+        <div class="bg-dark-card border border-dark rounded-4 p-4 mb-4">
+          <h5 style="font-weight:700;margin-bottom:20px"><i class="bi bi-truck me-2 text-accent"></i>Shipping Method</h5>
+          <div class="d-flex flex-column gap-2">
+            <label class="payment-method selected">
+              <input type="radio" name="shipping" value="free" checked>
+              <div class="flex-fill"><div style="font-weight:600;font-size:14px">Standard Shipping</div><div style="font-size:12px;color:var(--text-muted)">5-7 business days</div></div>
+              <span style="font-weight:700;color:var(--success)">FREE</span>
+            </label>
+            <label class="payment-method">
+              <input type="radio" name="shipping" value="express">
+              <div class="flex-fill"><div style="font-weight:600;font-size:14px">Express Shipping</div><div style="font-size:12px;color:var(--text-muted)">2-3 business days</div></div>
+              <span style="font-weight:700">$9.99</span>
+            </label>
+            <label class="payment-method">
+              <input type="radio" name="shipping" value="overnight">
+              <div class="flex-fill"><div style="font-weight:600;font-size:14px">Overnight Delivery</div><div style="font-size:12px;color:var(--text-muted)">Next business day</div></div>
+              <span style="font-weight:700">$19.99</span>
+            </label>
+          </div>
+        </div>
+
+        <button class="btn-accent" onclick="goToPayment()"><i class="bi bi-arrow-right"></i> Continue to Payment</button>
+      </div>
+
+      <!-- Step 3: Payment -->
+      <div id="paymentForm" style="display:none">
+        <div class="bg-dark-card border border-dark rounded-4 p-4 mb-4">
+          <h5 style="font-weight:700;margin-bottom:20px"><i class="bi bi-credit-card me-2 text-accent"></i>Payment Method</h5>
+          <div class="d-flex flex-column gap-2 mb-4">
+            <label class="payment-method selected" onclick="selectPayment(this)">
+              <input type="radio" name="payment" value="card" checked>
+              <i class="bi bi-credit-card-fill" style="font-size:20px;color:var(--accent-light)"></i>
+              <div class="flex-fill"><div style="font-weight:600;font-size:14px">Credit / Debit Card</div></div>
+            </label>
+            <label class="payment-method" onclick="selectPayment(this)">
+              <input type="radio" name="payment" value="paypal">
+              <i class="bi bi-paypal" style="font-size:20px;color:#009cde"></i>
+              <div class="flex-fill"><div style="font-weight:600;font-size:14px">PayPal</div></div>
+            </label>
+            <label class="payment-method" onclick="selectPayment(this)">
+              <input type="radio" name="payment" value="apple">
+              <i class="bi bi-apple" style="font-size:20px"></i>
+              <div class="flex-fill"><div style="font-weight:600;font-size:14px">Apple Pay</div></div>
+            </label>
+          </div>
+
+          <!-- Card form -->
+          <div id="cardFields">
+            <div class="mb-3">
+              <label class="form-label-dark">Card Number</label>
+              <div style="position:relative">
+                <input type="text" class="form-control-dark" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)" style="padding-right:44px">
+                <i class="bi bi-credit-card card-input-icon"></i>
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label-dark">Expiry Date</label><input type="text" class="form-control-dark" placeholder="MM / YY" maxlength="7" oninput="formatExpiry(this)"></div>
+              <div class="col-md-6"><label class="form-label-dark">CVV</label><div style="position:relative"><input type="text" class="form-control-dark" placeholder="•••" maxlength="4"><i class="bi bi-shield-lock card-input-icon"></i></div></div>
+            </div>
+            <div class="mt-3"><label class="form-label-dark">Name on Card</label><input type="text" class="form-control-dark" placeholder="ALI REZAEI"></div>
+          </div>
+        </div>
+
+        <div class="d-flex gap-3">
+          <button class="btn-outline-accent" onclick="goBackToShipping()"><i class="bi bi-arrow-left"></i> Back</button>
+          <button class="btn-accent flex-fill justify-content-center" onclick="placeOrder()"><i class="bi bi-lock-fill"></i> Place Order Securely</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Success -->
+      <div id="successStep" style="display:none">
+        <div class="bg-dark-card border border-dark rounded-4 p-5 text-center">
+          <div style="width:80px;height:80px;background:rgba(16,185,129,0.15);border:2px solid var(--success);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:2rem;color:var(--success)">
+            <i class="bi bi-check-lg"></i>
+          </div>
+          <h3 style="font-weight:800;margin-bottom:8px">Order Placed!</h3>
+          <p style="color:var(--text-secondary);margin-bottom:24px">Thank you for your order. You'll receive a confirmation email shortly.</p>
+          <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;margin-bottom:24px;font-family:'Orbitron',sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:2px" id="orderIdDisplay"></div>
+          <div class="d-flex gap-3 justify-content-center">
+            <a href="orders.html" class="btn-accent"><i class="bi bi-box"></i> Track Order</a>
+            <a href="products.html" class="btn-outline-accent"><i class="bi bi-bag"></i> Continue Shopping</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="col-lg-5">
+      <div class="order-summary" id="checkoutSummary"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+<script>
+  function renderSummary() {
+    const subtotal = cartTotal();
+    const tax = subtotal * 0.08;
+    const total = subtotal + tax;
+    document.getElementById('checkoutSummary').innerHTML = `
+      <h5 style="font-weight:700;margin-bottom:20px">Order Summary</h5>
+      ${cart.slice(0,4).map(item => `
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div style="width:52px;height:52px;background:var(--bg-secondary);border-radius:8px;overflow:hidden;flex-shrink:0;padding:4px">
+            <img src="${item.image}" style="width:100%;height:100%;object-fit:contain">
+          </div>
+          <div class="flex-fill">
+            <div style="font-size:13px;font-weight:600">${item.name}</div>
+            <div style="font-size:12px;color:var(--text-muted)">×${item.qty}</div>
+          </div>
+          <div style="font-weight:700;font-size:14px">$${(item.price*item.qty).toFixed(0)}</div>
+        </div>`).join('')}
+      <hr style="border-color:var(--border)">
+      <div class="summary-row"><span style="color:var(--text-secondary)">Subtotal</span><span>$${subtotal.toFixed(0)}</span></div>
+      <div class="summary-row"><span style="color:var(--text-secondary)">Shipping</span><span style="color:var(--success)">Free</span></div>
+      <div class="summary-row"><span style="color:var(--text-secondary)">Tax</span><span>$${tax.toFixed(2)}</span></div>
+      <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:4px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-weight:800;font-size:16px">Total</span>
+        <span style="font-weight:900;font-size:20px;color:var(--accent-light)">$${total.toFixed(2)}</span>
+      </div>
+      <div class="mt-3 d-flex align-items-center gap-2" style="font-size:12px;color:var(--text-muted)">
+        <i class="bi bi-lock-fill text-success"></i> Secured with 256-bit SSL encryption
+      </div>`;
+  }
+
+  function goToPayment() {
+    document.getElementById('shippingForm').style.display = 'none';
+    document.getElementById('paymentForm').style.display = 'block';
+    document.getElementById('step2').classList.remove('active');
+    document.getElementById('step2').classList.add('done');
+    document.getElementById('step2').querySelector('.step-num').innerHTML = '<i class="bi bi-check-lg"></i>';
+    document.getElementById('step3').classList.add('active');
+  }
+
+  function goBackToShipping() {
+    document.getElementById('paymentForm').style.display = 'none';
+    document.getElementById('shippingForm').style.display = 'block';
+    document.getElementById('step3').classList.remove('active');
+    document.getElementById('step2').classList.remove('done');
+    document.getElementById('step2').classList.add('active');
+    document.getElementById('step2').querySelector('.step-num').innerHTML = '2';
+  }
+
+  function placeOrder() {
+    document.getElementById('paymentForm').style.display = 'none';
+    document.getElementById('checkoutSummary').style.display = 'none';
+    document.getElementById('step3').classList.remove('active');
+    document.getElementById('step3').classList.add('done');
+    document.getElementById('step3').querySelector('.step-num').innerHTML = '<i class="bi bi-check-lg"></i>';
+    document.getElementById('step4').classList.add('active');
+    document.getElementById('step4').querySelector('.step-num').innerHTML = '<i class="bi bi-check-lg"></i>';
+    document.getElementById('successStep').style.display = 'block';
+    const orderId = '#ORD-' + Math.floor(Math.random()*90000+10000);
+    document.getElementById('orderIdDisplay').textContent = orderId;
+    cart = []; saveCart();
+  }
+
+  function selectPayment(el) {
+    document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('cardFields').style.display = el.querySelector('input').value === 'card' ? 'block' : 'none';
+  }
+
+  function formatCard(input) {
+    let v = input.value.replace(/\D/g,'').slice(0,16);
+    input.value = v.replace(/(\d{4})/g,'$1 ').trim();
+  }
+
+  function formatExpiry(input) {
+    let v = input.value.replace(/\D/g,'');
+    if (v.length >= 2) v = v.slice(0,2) + ' / ' + v.slice(2,4);
+    input.value = v;
+  }
+
+  renderSummary();
+</script>
+</body>
+</html>

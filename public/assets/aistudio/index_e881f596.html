@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CRESCENDO – Premium Audio & Tech Store</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar-custom" id="mainNav">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between py-3 w-100 gap-3">
+      <!-- Brand -->
+      <a href="index.html" class="navbar-brand-custom flex-shrink-0">CRESC<span>ENDO</span></a>
+
+      <!-- Desktop Nav Links -->
+      <div class="d-none d-lg-flex align-items-center gap-1">
+        <a href="index.html" class="nav-link-custom active">Home</a>
+        <a href="products.html" class="nav-link-custom">Products</a>
+        <a href="categories.html" class="nav-link-custom">Categories</a>
+        <a href="about.html" class="nav-link-custom">About</a>
+      </div>
+
+      <!-- Search -->
+      <div class="search-bar d-none d-md-block">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Search products..." id="navSearch" onkeydown="if(event.key==='Enter')window.location='products.html?q='+this.value"/>
+      </div>
+
+      <!-- Actions -->
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <a href="wishlist.html" class="btn-icon nav-cart-badge" title="Wishlist">
+          <i class="bi bi-heart"></i>
+          <span class="badge-count wish-badge-count" style="display:none">0</span>
+        </a>
+        <a href="cart.html" class="btn-icon nav-cart-badge" title="Cart">
+          <i class="bi bi-bag"></i>
+          <span class="badge-count cart-badge-count" style="display:none">0</span>
+        </a>
+        <!-- Guest -->
+        <div class="nav-guest d-flex align-items-center gap-2">
+          <a href="login.html" class="btn-outline-accent btn-sm">Login</a>
+          <a href="register.html" class="btn-accent btn-sm d-none d-md-flex">Sign Up</a>
+        </div>
+        <!-- User -->
+        <div class="nav-user" style="display:none">
+          <div class="dropdown">
+            <button class="btn-icon" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle" style="font-size:20px"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" style="background:var(--bg-card);border:1px solid var(--border);min-width:180px">
+              <li><a class="dropdown-item text-light" href="profile.html"><i class="bi bi-person me-2"></i><span class="nav-username"></span></a></li>
+              <li><a class="dropdown-item text-light" href="orders.html"><i class="bi bi-box me-2"></i>My Orders</a></li>
+              <li><a class="dropdown-item text-light" href="admin.html"><i class="bi bi-speedometer2 me-2"></i>Admin Panel</a></li>
+              <li><hr class="dropdown-divider" style="border-color:var(--border)"></li>
+              <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+            </ul>
+          </div>
+        </div>
+        <!-- Mobile burger -->
+        <button class="btn-icon d-lg-none" id="mobileMenuBtn"><i class="bi bi-list" style="font-size:20px"></i></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <span class="navbar-brand-custom">CRESC<span>ENDO</span></span>
+    <button class="btn-icon" onclick="closeMobileMenu()"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="search-bar mb-4">
+    <i class="bi bi-search"></i>
+    <input type="text" placeholder="Search..." onkeydown="if(event.key==='Enter')window.location='products.html?q='+this.value"/>
+  </div>
+  <a href="index.html" class="profile-nav-item"><i class="bi bi-house-door"></i>Home</a>
+  <a href="products.html" class="profile-nav-item"><i class="bi bi-grid"></i>Products</a>
+  <a href="categories.html" class="profile-nav-item"><i class="bi bi-tags"></i>Categories</a>
+  <a href="about.html" class="profile-nav-item"><i class="bi bi-info-circle"></i>About</a>
+  <a href="cart.html" class="profile-nav-item"><i class="bi bi-bag"></i>Cart</a>
+  <a href="wishlist.html" class="profile-nav-item"><i class="bi bi-heart"></i>Wishlist</a>
+  <a href="orders.html" class="profile-nav-item"><i class="bi bi-box"></i>Orders</a>
+  <hr style="border-color:var(--border)">
+  <a href="login.html" class="btn-accent w-100 justify-content-center">Login</a>
+</div>
+
+<!-- ============ HERO SECTION ============ -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="left">
+        <div class="hero-tag"><i class="bi bi-lightning-fill me-1"></i> New Collection 2026</div>
+        <h1 class="hero-title">
+          <span class="gradient-text">Sound That</span><br>
+          Moves Your<br>
+          <span style="color:var(--accent-2)">Soul</span>
+        </h1>
+        <p class="hero-subtitle">Experience music the way it was meant to be heard. Premium audio gear engineered for perfection.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="products.html" class="btn-accent">
+            <i class="bi bi-bag-fill"></i> Shop Now
+          </a>
+          <a href="categories.html" class="btn-outline-accent">
+            <i class="bi bi-grid"></i> Browse Categories
+          </a>
+        </div>
+        <div class="hero-features">
+          <div class="hero-feature"><i class="bi bi-check-circle-fill"></i> Free Shipping</div>
+          <div class="hero-feature"><i class="bi bi-check-circle-fill"></i> 2 Year Warranty</div>
+          <div class="hero-feature"><i class="bi bi-check-circle-fill"></i> 30-Day Returns</div>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <div class="hero-img-wrap">
+          <div class="hero-glow-ring"></div>
+          <img src="https://images.pexels.com/photos/3780681/pexels-photo-3780681.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hero Product" class="hero-product-img rounded-4"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRAND STRIP ============ -->
+<div class="brand-strip">
+  <div class="container">
+    <div class="d-flex overflow-hidden">
+      <div class="brand-scroll" id="brandScroll">
+        <span class="brand-name">SONY</span>
+        <span class="brand-name">BOSE</span>
+        <span class="brand-name">SENNHEISER</span>
+        <span class="brand-name">SAMSUNG</span>
+        <span class="brand-name">APPLE</span>
+        <span class="brand-name">BEATS</span>
+        <span class="brand-name">JBL</span>
+        <span class="brand-name">BANG & OLUFSEN</span>
+        <!-- Duplicate for infinite scroll -->
+        <span class="brand-name">SONY</span>
+        <span class="brand-name">BOSE</span>
+        <span class="brand-name">SENNHEISER</span>
+        <span class="brand-name">SAMSUNG</span>
+        <span class="brand-name">APPLE</span>
+        <span class="brand-name">BEATS</span>
+        <span class="brand-name">JBL</span>
+        <span class="brand-name">BANG & OLUFSEN</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="py-5 mt-2">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <div class="section-tag">Browse</div>
+        <h2 class="section-title">Top Categories</h2>
+      </div>
+      <a href="categories.html" class="section-link">View All <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-3 col-lg-2"><a href="products.html?cat=headphones" class="cat-card text-decoration-none d-block">
+        <div class="cat-icon">🎧</div>
+        <div class="cat-name">Headphones</div>
+        <div class="cat-count">38 products</div>
+      </a></div>
+      <div class="col-6 col-md-3 col-lg-2"><a href="products.html?cat=earbuds" class="cat-card text-decoration-none d-block">
+        <div class="cat-icon">🎵</div>
+        <div class="cat-name">Earbuds</div>
+        <div class="cat-count">25 products</div>
+      </a></div>
+      <div class="col-6 col-md-3 col-lg-2"><a href="products.html?cat=speakers" class="cat-card text-decoration-none d-block">
+        <div class="cat-icon">🔊</div>
+        <div class="cat-name">Speakers</div>
+        <div class="cat-count">17 products</div>
+      </a></div>
+      <div class="col-6 col-md-3 col-lg-2"><a href="products.html?cat=accessories" class="cat-card text-decoration-none d-block">
+        <div class="cat-icon">⌚</div>
+        <div class="cat-name">Accessories</div>
+        <div class="cat-count">42 products</div>
+      </a></div>
+      <div class="col-6 col-md-3 col-lg-2"><a href="products.html?cat=gaming" class="cat-card text-decoration-none d-block">
+        <div class="cat-icon">🎮</div>
+        <div class="cat-name">Gaming</div>
+        <div class="cat-count">21 products</div>
+      </a></div>
+      <div class="col-6 col-md-3 col-lg-2"><a href="products.html" class="cat-card text-decoration-none d-block">
+        <div class="cat-icon">📱</div>
+        <div class="cat-name">Smart Devices</div>
+        <div class="cat-count">14 products</div>
+      </a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED PRODUCTS ============ -->
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <div class="section-tag">Trending Now</div>
+        <h2 class="section-title">Featured Products</h2>
+      </div>
+      <a href="products.html" class="section-link">See All <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4" id="featuredGrid"></div>
+  </div>
+</section>
+
+<!-- ============ SALE BANNER ============ -->
+<section class="py-4">
+  <div class="container">
+    <div class="sale-banner">
+      <div class="sale-glow"></div>
+      <div class="row align-items-center gy-4">
+        <div class="col-md-7">
+          <div class="hero-tag mb-3"><i class="bi bi-lightning-charge-fill me-1"></i> Limited Time</div>
+          <h2 style="font-size:clamp(1.8rem,4vw,3rem);font-weight:900;margin-bottom:12px">
+            Mega Sale on<br><span class="gradient-text">Premium Headphones</span>
+          </h2>
+          <p style="color:var(--text-secondary);margin-bottom:24px">Don't miss out — exclusive discounts on top-tier audio gear. Sale ends in:</p>
+          <div class="d-flex gap-3 mb-28">
+            <div class="text-center">
+              <div style="font-size:2rem;font-weight:900;font-family:'Orbitron';color:var(--accent-light)" id="cntH">00</div>
+              <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px">Hours</div>
+            </div>
+            <div style="font-size:2rem;font-weight:900;font-family:'Orbitron';color:var(--text-muted);align-self:flex-start;margin-top:4px">:</div>
+            <div class="text-center">
+              <div style="font-size:2rem;font-weight:900;font-family:'Orbitron';color:var(--accent-light)" id="cntM">00</div>
+              <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px">Minutes</div>
+            </div>
+            <div style="font-size:2rem;font-weight:900;font-family:'Orbitron';color:var(--text-muted);align-self:flex-start;margin-top:4px">:</div>
+            <div class="text-center">
+              <div style="font-size:2rem;font-weight:900;font-family:'Orbitron';color:var(--sale)" id="cntS">00</div>
+              <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px">Seconds</div>
+            </div>
+          </div>
+          <br>
+          <a href="products.html?filter=sale" class="btn-accent mt-3">
+            <i class="bi bi-bag-heart-fill"></i> Shop the Sale
+          </a>
+        </div>
+        <div class="col-md-5 text-center">
+          <div class="sale-tag-big mb-3">UP TO<br>50% OFF</div>
+          <img src="https://images.pexels.com/photos/577769/pexels-photo-577769.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Sale Product" class="img-fluid rounded-3" style="max-width:260px;filter:drop-shadow(0 20px 40px rgba(124,58,237,0.5))"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEW ARRIVALS ============ -->
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <div class="section-tag">Just In</div>
+        <h2 class="section-title">New Arrivals</h2>
+      </div>
+      <a href="products.html?filter=new" class="section-link">View All <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4" id="newArrivalsGrid"></div>
+  </div>
+</section>
+
+<!-- ============ TRUST BADGES ============ -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-6 col-lg-3">
+        <div class="trust-badge">
+          <div class="trust-icon"><i class="bi bi-truck"></i></div>
+          <div><div class="trust-title">Free Shipping</div><div class="trust-desc">On orders over $99</div></div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="trust-badge">
+          <div class="trust-icon"><i class="bi bi-shield-check"></i></div>
+          <div><div class="trust-title">2 Year Warranty</div><div class="trust-desc">On all products</div></div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="trust-badge">
+          <div class="trust-icon"><i class="bi bi-arrow-repeat"></i></div>
+          <div><div class="trust-title">30-Day Returns</div><div class="trust-desc">Hassle-free returns</div></div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="trust-badge">
+          <div class="trust-icon"><i class="bi bi-headset"></i></div>
+          <div><div class="trust-title">24/7 Support</div><div class="trust-desc">Always here to help</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="py-5" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-tag">Reviews</div>
+      <h2 class="section-title">What Customers Say</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="bg-dark-card border border-dark rounded-4 p-4 h-100">
+          <div class="stars mb-3" style="font-size:16px">★★★★★</div>
+          <p class="mb-4" style="color:var(--text-secondary);line-height:1.8">"The audio quality is absolutely phenomenal. Best investment I've made for my home studio setup!"</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=60" class="rounded-circle" width="44" height="44" style="object-fit:cover">
+            <div><div style="font-weight:700;font-size:14px">Alex Morgan</div><div style="font-size:12px;color:var(--text-muted)">Verified Buyer</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="bg-dark-card border border-dark rounded-4 p-4 h-100" style="border-color:rgba(124,58,237,0.4)!important">
+          <div class="stars mb-3" style="font-size:16px">★★★★★</div>
+          <p class="mb-4" style="color:var(--text-secondary);line-height:1.8">"Incredible noise cancellation. I can finally focus at work without any distractions. Worth every penny!"</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=60" class="rounded-circle" width="44" height="44" style="object-fit:cover">
+            <div><div style="font-weight:700;font-size:14px">Sophie Chen</div><div style="font-size:12px;color:var(--text-muted)">Verified Buyer</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="bg-dark-card border border-dark rounded-4 p-4 h-100">
+          <div class="stars mb-3" style="font-size:16px">★★★★☆</div>
+          <p class="mb-4" style="color:var(--text-secondary);line-height:1.8">"Lightning fast delivery and excellent packaging. The product exceeded my expectations. Highly recommended!"</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=60" class="rounded-circle" width="44" height="44" style="object-fit:cover">
+            <div><div style="font-weight:700;font-size:14px">James Williams</div><div style="font-size:12px;color:var(--text-muted)">Verified Buyer</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="py-5">
+  <div class="container">
+    <div class="rounded-4 p-5 text-center" style="background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(6,182,212,0.08));border:1px solid rgba(124,58,237,0.2)">
+      <div class="section-tag" style="margin:0 auto 12px">Newsletter</div>
+      <h2 class="section-title mb-2">Stay in the Loop</h2>
+      <p class="mb-4" style="color:var(--text-secondary)">Get exclusive deals, new arrivals, and audio tips delivered to your inbox.</p>
+      <form class="d-flex gap-3 justify-content-center flex-wrap" onsubmit="handleNewsletter(event)">
+        <input type="email" class="form-control-dark" placeholder="Enter your email" style="max-width:320px" required>
+        <button type="submit" class="btn-accent"><i class="bi bi-envelope-fill"></i> Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer-main">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">CRESC<span>ENDO</span></div>
+        <p class="footer-desc">Premium audio equipment and tech accessories. Built for audiophiles, loved by everyone.</p>
+        <div class="social-icons mt-4">
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="footer-heading">Shop</div>
+        <a href="products.html" class="footer-link">All Products</a>
+        <a href="categories.html" class="footer-link">Categories</a>
+        <a href="products.html?filter=sale" class="footer-link">Sale</a>
+        <a href="products.html?filter=new" class="footer-link">New Arrivals</a>
+        <a href="products.html?filter=hot" class="footer-link">Best Sellers</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="footer-heading">Account</div>
+        <a href="login.html" class="footer-link">Login</a>
+        <a href="register.html" class="footer-link">Register</a>
+        <a href="profile.html" class="footer-link">Profile</a>
+        <a href="orders.html" class="footer-link">My Orders</a>
+        <a href="wishlist.html" class="footer-link">Wishlist</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="footer-heading">Support</div>
+        <a href="about.html" class="footer-link">About Us</a>
+        <a href="#" class="footer-link">Contact</a>
+        <a href="#" class="footer-link">FAQ</a>
+        <a href="#" class="footer-link">Shipping Policy</a>
+        <a href="#" class="footer-link">Returns</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="footer-heading">Contact</div>
+        <div class="footer-link"><i class="bi bi-geo-alt me-1"></i> 123 Sound Ave, CA</div>
+        <div class="footer-link"><i class="bi bi-envelope me-1"></i> hello@crescendo.store</div>
+        <div class="footer-link"><i class="bi bi-telephone me-1"></i> +1 800 CRESCENDO</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CRESCENDO. All rights reserved.</span>
+      <div class="d-flex gap-3">
+        <a href="#" class="footer-link" style="margin:0">Privacy Policy</a>
+        <a href="#" class="footer-link" style="margin:0">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+<script>
+  // Render featured products (first 4)
+  document.getElementById('featuredGrid').innerHTML = STORE.products.slice(0,4).map(p =>
+    `<div class="col-6 col-lg-3">${productCardHtml(p)}</div>`
+  ).join('');
+
+  // New arrivals (badge = 'new')
+  document.getElementById('newArrivalsGrid').innerHTML = STORE.products.filter(p=>p.badge==='new').slice(0,4).map(p =>
+    `<div class="col-6 col-lg-3">${productCardHtml(p)}</div>`
+  ).join('');
+
+  // Countdown
+  function updateCountdown() {
+    const now = new Date();
+    const h = (23 - now.getHours() + 14) % 24;
+    const m = 59 - now.getMinutes();
+    const s = 59 - now.getSeconds();
+    document.getElementById('cntH').textContent = String(h).padStart(2,'0');
+    document.getElementById('cntM').textContent = String(m).padStart(2,'0');
+    document.getElementById('cntS').textContent = String(s).padStart(2,'0');
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // Mobile menu
+  document.getElementById('mobileMenuBtn').onclick = () => {
+    document.getElementById('mobileMenu').classList.add('open');
+    document.getElementById('mobileOverlay').classList.add('open');
+  };
+  function closeMobileMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('mobileOverlay').classList.remove('open');
+  }
+
+  function handleNewsletter(e) {
+    e.preventDefault();
+    showToast('', 'You\'ve been subscribed!');
+    e.target.reset();
+  }
+</script>
+</body>
+</html>

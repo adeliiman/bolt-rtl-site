@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us – CRESCENDO</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar-custom" id="mainNav">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between py-3 w-100 gap-3">
+      <a href="index.html" class="navbar-brand-custom flex-shrink-0">CRESC<span>ENDO</span></a>
+      <div class="d-none d-lg-flex align-items-center gap-1">
+        <a href="index.html" class="nav-link-custom">Home</a>
+        <a href="products.html" class="nav-link-custom">Products</a>
+        <a href="categories.html" class="nav-link-custom">Categories</a>
+        <a href="about.html" class="nav-link-custom active">About</a>
+      </div>
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <a href="wishlist.html" class="btn-icon nav-cart-badge"><i class="bi bi-heart"></i><span class="badge-count wish-badge-count" style="display:none">0</span></a>
+        <a href="cart.html" class="btn-icon nav-cart-badge"><i class="bi bi-bag"></i><span class="badge-count cart-badge-count" style="display:none">0</span></a>
+        <div class="nav-guest d-flex align-items-center gap-2"><a href="login.html" class="btn-outline-accent btn-sm">Login</a></div>
+        <div class="nav-user" style="display:none">
+          <div class="dropdown"><button class="btn-icon" data-bs-toggle="dropdown"><i class="bi bi-person-circle" style="font-size:20px"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end" style="background:var(--bg-card);border:1px solid var(--border)">
+              <li><a class="dropdown-item text-light" href="profile.html"><i class="bi bi-person me-2"></i><span class="nav-username"></span></a></li>
+              <li><hr class="dropdown-divider" style="border-color:var(--border)"></li>
+              <li><a class="dropdown-item text-danger" href="#" onclick="logout()">Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ABOUT HERO -->
+<section class="about-hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="hero-tag">Our Story</div>
+        <h1 class="hero-title">
+          Crafted For<br><span class="gradient-text">Audiophiles</span><br>By Audiophiles
+        </h1>
+        <p style="color:var(--text-secondary);font-size:16px;line-height:1.8;max-width:480px">
+          Founded in 2018, CRESCENDO was born from a simple belief: everyone deserves to experience music the way artists intended — with perfect clarity, deep emotion, and zero compromise.
+        </p>
+        <div class="hero-features mt-4">
+          <div class="hero-feature"><i class="bi bi-check-circle-fill"></i> 6+ Years Experience</div>
+          <div class="hero-feature"><i class="bi bi-check-circle-fill"></i> 150K+ Happy Customers</div>
+          <div class="hero-feature"><i class="bi bi-check-circle-fill"></i> 30+ Countries Served</div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div style="position:relative">
+          <img src="https://images.pexels.com/photos/3770021/pexels-photo-3770021.jpeg?auto=compress&cs=tinysrgb&w=700" class="img-fluid rounded-4" style="box-shadow:0 20px 60px rgba(0,0,0,0.5)">
+          <div style="position:absolute;bottom:-20px;left:-20px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow)">
+            <div style="font-size:2rem;font-weight:900;font-family:'Orbitron'">4.9<span style="font-size:1rem;color:var(--warning)">★</span></div>
+            <div style="font-size:12px;color:var(--text-muted)">Average Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="py-5" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3">
+        <div class="stat-value gradient-text" style="font-size:2.5rem">150K+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-value gradient-text" style="font-size:2.5rem">500+</div>
+        <div class="stat-label">Products</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-value gradient-text" style="font-size:2.5rem">30+</div>
+        <div class="stat-label">Countries</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-value gradient-text" style="font-size:2.5rem">98%</div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <img src="https://images.pexels.com/photos/3944091/pexels-photo-3944091.jpeg?auto=compress&cs=tinysrgb&w=700" class="img-fluid rounded-4" style="box-shadow:0 20px 60px rgba(0,0,0,0.5)">
+      </div>
+      <div class="col-lg-6">
+        <div class="section-tag">Our Mission</div>
+        <h2 class="section-title mb-4">Sound Without Compromise</h2>
+        <p style="color:var(--text-secondary);line-height:1.9;margin-bottom:20px">
+          We partner directly with the world's finest audio engineers and manufacturers to bring you products that punch above their price point. Every product in our catalog is personally tested by our team of audio enthusiasts.
+        </p>
+        <p style="color:var(--text-secondary);line-height:1.9;margin-bottom:28px">
+          Our commitment goes beyond selling — we're building a community of people who believe that great audio is one of life's essential pleasures.
+        </p>
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="trust-badge">
+              <div class="trust-icon"><i class="bi bi-gem"></i></div>
+              <div><div class="trust-title">Premium Quality</div></div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="trust-badge">
+              <div class="trust-icon"><i class="bi bi-people-fill"></i></div>
+              <div><div class="trust-title">Community First</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="py-5" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div class="text-center section-header">
+      <div class="section-tag">What Drives Us</div>
+      <h2 class="section-title">Our Values</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="cat-card h-100" style="padding:28px;text-align:left">
+          <div class="cat-icon" style="margin:0 0 16px 0;text-align:center"><i class="bi bi-heart-pulse" style="color:var(--sale)"></i></div>
+          <h5 style="font-weight:700;margin-bottom:10px">Passion for Sound</h5>
+          <p style="font-size:14px;color:var(--text-muted)">Every decision we make starts and ends with a single question: does this make the music sound better?</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="cat-card h-100" style="padding:28px;text-align:left;border-color:rgba(124,58,237,0.3)">
+          <div class="cat-icon" style="margin:0 0 16px 0;text-align:center"><i class="bi bi-shield-check-fill" style="color:var(--success)"></i></div>
+          <h5 style="font-weight:700;margin-bottom:10px">Uncompromising Quality</h5>
+          <p style="font-size:14px;color:var(--text-muted)">We only sell what we'd personally recommend to our closest friends. No compromises, ever.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="cat-card h-100" style="padding:28px;text-align:left">
+          <div class="cat-icon" style="margin:0 0 16px 0;text-align:center"><i class="bi bi-lightning-charge-fill" style="color:var(--warning)"></i></div>
+          <h5 style="font-weight:700;margin-bottom:10px">Innovation Forward</h5>
+          <p style="font-size:14px;color:var(--text-muted)">We're always scouting the next breakthrough in audio technology before it becomes mainstream.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center section-header">
+      <div class="section-tag">The People</div>
+      <h2 class="section-title">Meet Our Team</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-3">
+        <div class="team-card">
+          <img src="https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=300" class="team-img" alt="CEO">
+          <div class="team-body">
+            <div class="team-name">Marcus Chen</div>
+            <div class="team-role">CEO & Co-Founder</div>
+            <div class="social-icons justify-content-center">
+              <a href="#" class="social-icon" style="width:28px;height:28px;font-size:12px"><i class="bi bi-linkedin"></i></a>
+              <a href="#" class="social-icon" style="width:28px;height:28px;font-size:12px"><i class="bi bi-twitter-x"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="team-card">
+          <img src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=300" class="team-img" alt="CTO">
+          <div class="team-body">
+            <div class="team-name">Sophia Lee</div>
+            <div class="team-role">CTO & Co-Founder</div>
+            <div class="social-icons justify-content-center">
+              <a href="#" class="social-icon" style="width:28px;height:28px;font-size:12px"><i class="bi bi-linkedin"></i></a>
+              <a href="#" class="social-icon" style="width:28px;height:28px;font-size:12px"><i class="bi bi-twitter-x"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="team-card">
+          <img src="https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?auto=compress&cs=tinysrgb&w=300" class="team-img" alt="Design">
+          <div class="team-body">
+            <div class="team-name">James Rivera</div>
+            <div class="team-role">Head of Design</div>
+            <div class="social-icons justify-content-center">
+              <a href="#" class="social-icon" style="width:28px;height:28px;font-size:12px"><i class="bi bi-linkedin"></i></a>
+              <a href="#" class="social-icon" style="width:28px;height:28px;font-size:12px"><i class="bi bi-dribbble"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="team-card">
+          <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=300" class="team-img" alt="Marketing">
+          <div class="team-body">
+            <div class="team-name">Emma Wilson</div>
+            <div class="team-role">Head of Marketing</div>
+            <div class="social-icons justify-content-center">
+              <a href="#" class="social-icon" style="width:28px;height:28px;font-size:12px"><i class="bi bi-linkedin"></i></a>
+              <a href="#" class="social-icon" style="width:28px;height:28px;font-size:12px"><i class="bi bi-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5">
+  <div class="container">
+    <div class="sale-banner text-center">
+      <div class="sale-glow"></div>
+      <div class="section-tag" style="margin:0 auto 12px">Join Us</div>
+      <h2 class="section-title mb-3">Ready to Elevate Your Audio Experience?</h2>
+      <p style="color:var(--text-secondary);margin-bottom:28px">Join 150,000+ audiophiles who trust CRESCENDO for their audio needs.</p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a href="products.html" class="btn-accent"><i class="bi bi-bag-fill"></i> Shop Now</a>
+        <a href="register.html" class="btn-outline-accent"><i class="bi bi-person-plus"></i> Create Account</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-main">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">CRESC<span>ENDO</span></div>
+        <p class="footer-desc">Premium audio equipment and tech accessories. Built for audiophiles, loved by everyone.</p>
+        <div class="social-icons mt-4">
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="footer-heading">Shop</div>
+        <a href="products.html" class="footer-link">All Products</a>
+        <a href="categories.html" class="footer-link">Categories</a>
+        <a href="products.html?filter=sale" class="footer-link">Sale</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="footer-heading">Account</div>
+        <a href="login.html" class="footer-link">Login</a>
+        <a href="register.html" class="footer-link">Register</a>
+        <a href="orders.html" class="footer-link">My Orders</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="footer-heading">Contact</div>
+        <div class="footer-link"><i class="bi bi-envelope me-1"></i> hello@crescendo.store</div>
+        <div class="footer-link"><i class="bi bi-telephone me-1"></i> +1 800 CRESCENDO</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CRESCENDO. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
